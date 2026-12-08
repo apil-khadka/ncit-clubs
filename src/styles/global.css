@@ -7,8 +7,6 @@
   --ink: #12213f;
   --slate: #55627a;
   --rule: #cbd3e1;
-  --marigold: #f5b323;
-  --on-marigold: #12213f;
   --tag-bg: #eaf0fb;
   --focus: #1665d8;
 
@@ -18,8 +16,7 @@
   --footer-slate: #a9b6cf;
   --footer-rule: #26385c;
 
-  --display: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
-  --text: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
+  --font: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --page-width: 1120px;
   --gutter: clamp(20px, 5vw, 48px);
@@ -58,7 +55,7 @@ body {
   margin: 0;
   background: var(--chalk);
   color: var(--ink);
-  font-family: var(--text);
+  font-family: var(--font);
   font-size: 1.0625rem;
   line-height: 1.65;
 }
@@ -92,7 +89,6 @@ a {
   padding: 10px 16px;
   background: var(--ink);
   color: var(--chalk);
-  font-family: var(--display);
   font-weight: 600;
   z-index: 20;
 }
@@ -111,43 +107,21 @@ a {
 /* Hero */
 
 .hero {
-  padding-top: clamp(48px, 9vw, 104px);
-  padding-bottom: clamp(16px, 3vw, 28px);
-}
-
-.eyebrow {
-  margin: 0 0 18px;
-  font-family: var(--display);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--slate);
+  padding-top: clamp(40px, 6vw, 72px);
+  padding-bottom: 0;
 }
 
 .hero-title,
 .page-title {
   margin: 0;
-  font-family: var(--display);
   font-weight: 800;
-  font-stretch: 108%;
   line-height: 1.02;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 .hero-title {
-  font-size: clamp(2.6rem, 9vw, 5.4rem);
-}
-
-.hero-title::after {
-  content: "";
-  display: block;
-  width: clamp(72px, 12vw, 128px);
-  height: 8px;
-  margin-top: 22px;
-  background: var(--marigold);
-  border-radius: 4px;
+  font-size: clamp(2.45rem, 6.5vw, 4.4rem);
 }
 
 .page-title {
@@ -161,37 +135,23 @@ a {
   color: var(--slate);
 }
 
-.hero-meta {
-  margin: 18px 0 0;
-  font-family: var(--display);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--slate);
-}
-
 /* Section headings */
 
 .section-title {
   margin: 0 0 20px;
-  font-family: var(--display);
   font-weight: 800;
-  font-stretch: 104%;
   font-size: clamp(1.5rem, 4vw, 2.1rem);
   line-height: 1.15;
   letter-spacing: -0.015em;
-}
-
-.section-lede {
-  margin: -8px 0 24px;
-  max-width: 38em;
-  color: var(--slate);
 }
 
 /* Search and filter */
 
 .filters {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 14px;
   margin-bottom: 24px;
 }
@@ -201,7 +161,6 @@ a {
   max-width: 460px;
   padding: 12px 16px;
   font: inherit;
-  font-family: var(--display);
   font-size: 1rem;
   color: var(--ink);
   background: var(--panel);
@@ -222,7 +181,7 @@ a {
 
 .chip {
   padding: 8px 16px;
-  font-family: var(--display);
+  font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--ink);
@@ -245,25 +204,28 @@ a {
 
 /* Cards */
 
-.card-grid {
+.card-grid,
+.social-grid {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 20px;
 }
 
-@media (min-width: 640px) {
-  .card-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
+.card-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 @media (min-width: 960px) {
   .card-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 720px) {
+  .social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -277,73 +239,82 @@ a {
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.club-card > article,
-.social-card {
-  flex-direction: column;
-  padding: 22px 22px 20px;
-}
-
 .club-card > article {
   display: flex;
   flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px 20px 20px;
 }
 
 .club-card:focus-within,
 .social-card:not(.is-pending):focus-within {
-  border-color: var(--marigold);
+  border-color: var(--ink);
 }
 
 @media (hover: hover) {
   .club-card:hover,
   .social-card:not(.is-pending):hover {
     transform: translateY(-3px);
-    border-color: var(--marigold);
+    border-color: var(--ink);
     box-shadow: 0 10px 24px -14px rgba(18, 33, 63, 0.45);
   }
 }
 
 .club-card:active,
 .social-card:not(.is-pending):active {
-  border-color: var(--marigold);
+  border-color: var(--ink);
   background: var(--tag-bg);
 }
 
-.social-card.is-pending {
-  border-style: dashed;
-  background: transparent;
+/* Logo panel. The image fills a fixed area in the logo's own background colour,
+   so square, wide and round logos all line up. */
+.logo-panel {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--logo-bg, #ffffff);
 }
 
-.card-tag {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 14px;
-  font-family: var(--display);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.logo-panel img {
+  position: absolute;
+  inset: 12% 10%;
+  width: 80%;
+  height: 76%;
+  object-fit: contain;
 }
 
-.card-tag span {
-  padding: 3px 10px;
+.logo-panel.is-cover img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.logo-panel.is-initials {
+  display: grid;
+  place-items: center;
+  background: var(--tag-bg);
   color: var(--ink);
-  background: var(--tag-bg);
-  border-radius: 999px;
+  font-size: 3rem;
+  font-weight: 800;
 }
 
-.card-tag .card-year {
-  background: transparent;
-  padding-left: 0;
-  color: var(--slate);
+.club-card .logo-panel {
+  border-bottom: 1px solid var(--rule);
+  border-radius: 16px 16px 0 0;
 }
 
 .card-title {
   margin: 0;
-  font-family: var(--display);
   font-weight: 800;
-  font-stretch: 104%;
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
@@ -360,61 +331,31 @@ a {
   border-radius: 16px;
 }
 
+.card-meta,
 .card-fullname {
   margin: 4px 0 0;
-  font-family: var(--display);
   font-size: 0.85rem;
-  font-weight: 500;
+  line-height: 1.4;
   color: var(--slate);
 }
 
+.card-meta {
+  font-weight: 700;
+}
+
 .card-summary {
-  margin: 12px 0 18px;
+  margin: 10px 0 0;
   font-size: 1rem;
   line-height: 1.55;
   color: var(--slate);
 }
 
-.card-logo-wrap {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: flex-start;
-  max-width: 180px;
-  height: 54px;
-  padding: 6px 10px;
-  margin-bottom: 14px;
-  background: #ffffff;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.card-logo {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  border-radius: 8px;
-}
-
-.card-footer {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.card-footer .card-more {
-  margin: 0;
-}
-
 .card-social {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
 }
 
 .card-social-link {
@@ -423,94 +364,47 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  color: var(--slate);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--ink);
   background: var(--tag-bg);
-  text-decoration: none;
-  transition: color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  transition: color 0.15s ease, background 0.15s ease;
 }
 
 .card-social-link:hover {
-  color: var(--on-marigold);
-  background: var(--marigold);
-  transform: translateY(-1px);
+  color: var(--chalk);
+  background: var(--ink);
 }
 
-.card-more {
-  margin: auto 0 0;
-  font-family: var(--display);
+.social-card {
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+}
+
+.social-card .card-title {
+  font-size: 1.1rem;
+}
+
+.social-card .card-summary {
+  margin-top: 2px;
   font-size: 0.9rem;
-  font-weight: 700;
 }
 
-.card-more .arrow {
-  display: inline-block;
-  transition: transform 0.18s ease;
+.social-card.is-pending {
+  border-style: dashed;
+  background: transparent;
 }
 
-@media (hover: hover) {
-  .club-card:hover .card-more .arrow,
-  .social-card:hover .card-more .arrow {
-    transform: translateX(4px);
-  }
-}
-
-.social-card.is-pending .card-more {
-  color: var(--slate);
-}
-
-/* How to join */
-
-.steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.social-icon {
   display: grid;
-  gap: 16px;
-  counter-reset: step;
-}
-
-@media (min-width: 760px) {
-  .steps {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-  }
-}
-
-.steps li {
-  position: relative;
-  padding-top: 52px;
-  counter-increment: step;
-}
-
-.steps li::before {
-  content: counter(step);
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: grid;
+  flex: none;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  font-family: var(--display);
-  font-weight: 800;
-  background: var(--marigold);
-  color: var(--on-marigold);
-  border-radius: 50%;
-}
-
-.steps h3 {
-  margin: 0 0 6px;
-  font-family: var(--display);
-  font-size: 1.15rem;
-  font-weight: 800;
-}
-
-.steps p {
-  margin: 0;
-  color: var(--slate);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--tag-bg);
 }
 
 .empty-state {
@@ -529,7 +423,6 @@ a {
   justify-content: center;
   gap: 8px;
   padding: 12px 22px;
-  font-family: var(--display);
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.2;
@@ -575,7 +468,6 @@ a {
   margin: 0 0 28px;
   padding: 0;
   list-style: none;
-  font-family: var(--display);
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--slate);
@@ -594,37 +486,35 @@ a {
 }
 
 .breadcrumbs a:hover {
-  text-decoration-color: var(--marigold);
+  text-decoration-color: currentColor;
 }
 
-.club-logo-wrap {
-  display: inline-flex;
+.club-head {
+  display: grid;
+  gap: 24px;
   align-items: center;
-  justify-content: center;
-  max-width: 260px;
-  height: 76px;
-  padding: 10px 16px;
-  margin-bottom: 18px;
-  background: #ffffff;
-  border: 1px solid var(--rule);
-  border-radius: 14px;
 }
 
-.club-logo {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
+.club-head .logo-panel {
+  width: 100%;
+  max-width: 420px;
+  border: 2px solid var(--rule);
+  border-radius: 18px;
 }
 
-.club-head .card-tag {
-  margin-bottom: 18px;
+@media (min-width: 860px) {
+  .club-head {
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 48px;
+  }
+}
+
+.club-head .hero-lede {
+  margin-top: 16px;
 }
 
 .club-short {
-  margin: 10px 0 0;
-  font-family: var(--display);
+  margin: 12px 0 0;
   font-weight: 600;
   color: var(--slate);
 }
@@ -668,7 +558,6 @@ a {
 .edit-link {
   display: inline-block;
   padding-block: 10px;
-  font-family: var(--display);
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--slate);
@@ -688,9 +577,7 @@ a {
 
 .prose h2 {
   margin: 36px 0 10px;
-  font-family: var(--display);
   font-weight: 800;
-  font-stretch: 104%;
   font-size: 1.45rem;
   line-height: 1.2;
 }
@@ -712,10 +599,6 @@ a {
   margin-bottom: 0.4em;
 }
 
-.prose li::marker {
-  color: var(--marigold);
-}
-
 .prose a {
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
@@ -725,7 +608,6 @@ a {
 
 .post-back {
   margin: 0 0 20px;
-  font-family: var(--display);
   font-weight: 600;
 }
 
@@ -754,7 +636,6 @@ a {
   flex-wrap: wrap;
   gap: 10px;
   margin: 0 0 8px;
-  font-family: var(--display);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--slate);
@@ -769,7 +650,6 @@ a {
 
 .news-title {
   margin: 0 0 6px;
-  font-family: var(--display);
   font-weight: 800;
   font-size: 1.25rem;
   line-height: 1.25;
@@ -835,24 +715,12 @@ a {
 
 .footer-brand {
   margin: 0 0 10px;
-  font-family: var(--display);
   font-weight: 800;
-  font-stretch: 112%;
   font-size: 1.3rem;
   letter-spacing: -0.01em;
 }
 
-.footer-brand::after {
-  content: "";
-  display: block;
-  width: 40px;
-  height: 4px;
-  margin-top: 10px;
-  background: var(--marigold);
-  border-radius: 2px;
-}
-
-.footer-about p {
+.footer-about p:not(.footer-brand) {
   margin: 0 0 12px;
   max-width: 28em;
   color: var(--footer-slate);
@@ -864,12 +732,8 @@ a {
 
 .footer-heading {
   margin: 0 0 14px;
-  font-family: var(--display);
-  font-size: 0.8rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--marigold);
 }
 
 .footer-col ul {
@@ -888,7 +752,7 @@ a {
 }
 
 .site-footer a:hover {
-  text-decoration-color: var(--marigold);
+  text-decoration-color: currentColor;
 }
 
 .site-footer :focus-visible {
@@ -915,8 +779,7 @@ a {
 }
 
 /* Phones.
-   The goal: a club card visible without scrolling, short cards, big tap targets,
-   and the join button near the top of every club page. */
+   The goal: logos two to a row, big tap targets, and the join button near the top of every club page. */
 
 @media (max-width: 639px) {
   body {
@@ -925,39 +788,18 @@ a {
   }
 
   .page-block {
-    padding-block: 24px;
+    padding-block: 20px;
   }
 
   .hero {
     padding-top: 28px;
-    padding-bottom: 4px;
-  }
-
-  .eyebrow {
-    margin-bottom: 12px;
-    font-size: 0.68rem;
-    letter-spacing: 0.09em;
-  }
-
-  .hero-title {
-    font-size: 2.45rem;
-  }
-
-  .hero-title::after {
-    width: 64px;
-    height: 6px;
-    margin-top: 14px;
+    padding-bottom: 0;
   }
 
   .hero-lede {
     margin-top: 16px;
     font-size: 1.02rem;
     line-height: 1.55;
-  }
-
-  .hero-meta {
-    margin-top: 12px;
-    font-size: 0.82rem;
   }
 
   .section-title {
@@ -980,6 +822,7 @@ a {
   .chips {
     flex-wrap: nowrap;
     overflow-x: auto;
+    width: calc(100% + 2 * var(--gutter));
     margin-inline: calc(-1 * var(--gutter));
     padding-inline: var(--gutter);
     scrollbar-width: none;
@@ -995,72 +838,44 @@ a {
     padding: 8px 18px;
   }
 
-  /* Club cards become compact rows: text on the left, an arrow on the right */
+  /* Club cards become logo tiles with a name. The club page holds the rest. */
   .card-grid {
     gap: 12px;
   }
 
-  .club-card > article {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    column-gap: 12px;
-    align-items: center;
-    padding: 16px 14px 16px 18px;
+  .club-card .logo-panel {
+    aspect-ratio: 4 / 3;
   }
 
-  .club-card .card-tag {
-    grid-column: 1;
-    margin: 0 0 8px;
+  .logo-panel.is-initials {
+    font-size: 2.2rem;
   }
 
-  .club-card .card-title {
-    grid-column: 1;
-    font-size: 1.2rem;
+  .card-body {
+    padding: 12px 12px 14px;
+  }
+
+  .card-title {
+    font-size: 1.02rem;
+    overflow-wrap: anywhere;
   }
 
   .club-card .card-fullname,
-  .club-card .card-more-text {
+  .club-card .card-summary,
+  .club-card .card-social {
     display: none;
   }
 
-  .club-card .card-summary {
-    grid-column: 1;
-    display: -webkit-box;
-    margin: 6px 0 0;
-    font-size: 0.95rem;
-    line-height: 1.45;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
-  }
-
-  .club-card .card-more {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    margin: 0;
-    font-size: 1.5rem;
-    color: var(--slate);
+  .social-grid {
+    gap: 10px;
   }
 
   .social-card {
-    padding: 16px 18px;
+    padding: 10px 12px;
   }
 
   .social-card .card-summary {
-    margin: 6px 0 12px;
-    font-size: 0.95rem;
-  }
-
-  /* How to join: number on the left, text on the right */
-  .steps {
-    gap: 18px;
-  }
-
-  .steps li {
-    min-height: 40px;
-    padding-top: 0;
-    padding-left: 54px;
+    display: none;
   }
 
   /* Club page */
@@ -1086,10 +901,6 @@ a {
   .club-head .page-title {
     font-size: 1.75rem;
     line-height: 1.12;
-  }
-
-  .club-head .card-tag {
-    margin-bottom: 12px;
   }
 
   .club-layout {

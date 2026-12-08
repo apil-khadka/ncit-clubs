@@ -32,6 +32,10 @@ const clubs = defineCollection({
     founded: z.number().int().min(1990).max(2100).optional(),
     // Path to the club logo in public/, for example "/logos/CITC.png".
     logo: z.string().optional(),
+    // The colour behind the logo. Use the logo image's own background colour so the panel looks seamless.
+    logoBackground: z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a colour like #ffffff").default("#ffffff"),
+    // "contain" shows the whole image. "cover" fills the panel and may crop the edges, for artwork with a gradient background.
+    logoFit: z.enum(["contain", "cover"]).default("contain"),
     howToJoin: z.string().default(""),
     // The main sign up link. It becomes the dark "Join this club" button.
     join: z.url().optional(),

@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import ClubCard from "../../components/ClubCard.astro";
+import ClubLogo from "../../components/ClubLogo.astro";
 import SocialIcon from "../../components/SocialIcon.astro";
 import { getClubs, getSite, hasContent, paragraphs } from "../../lib/content";
 import { breadcrumbSchema, clubDescription, clubSchema, clubTitle } from "../../lib/seo";
@@ -43,20 +44,15 @@ const structuredData = [
     </nav>
 
     <header class="club-head">
-      {
-        d.logo && (
-          <div class="club-logo-wrap">
-            <img class="club-logo" src={d.logo} alt={`${d.name} logo`} decoding="async" />
-          </div>
-        )
-      }
-      <p class="card-tag">
-        <span>{d.category ?? "Club"}</span>
-        {d.founded && <span class="card-year">Since {d.founded}</span>}
-      </p>
-      <h1 class="page-title">{d.fullName ?? d.name}</h1>
-      {d.fullName && d.fullName !== d.name && <p class="club-short">Also known as {d.name}</p>}
-      {d.summary !== "" && <p class="hero-lede">{d.summary}</p>}
+      <ClubLogo club={club} eager />
+      <div>
+        <h1 class="page-title">{d.fullName ?? d.name}</h1>
+        <p class="club-short">
+          {d.fullName && d.fullName !== d.name && `${d.name}. `}
+          {d.category ?? "Club"}{d.founded && `, since ${d.founded}`}
+        </p>
+        {d.summary !== "" && <p class="hero-lede">{d.summary}</p>}
+      </div>
     </header>
 
     <div class="club-layout">

@@ -36,6 +36,8 @@ links:
 
 Only `name` is required. Everything else can be left out and the site shows "coming soon" for it, which is better than guessing. The `summary` is one or two sentences, under 160 characters, shown on the club's card and used as the description in search results. The `description` is the full explanation on the club's own page, with a blank line between paragraphs. Until a club has a `description`, its page is hidden from search engines. `activities` is a list, and `fullName` and `founded` are optional. The category must be one of Technical, Open source, Alumni, Social or Other. The `order` number decides where the club appears, with smaller numbers first. The `join` link becomes the dark "Join this club" button and the entries under `links` become the outline buttons. Keep the quotation marks around text, because they stop characters such as colons from breaking the file. Only write facts you can check, such as events that really happened.
 
+To add a logo, put the image in `public/logos` and set `logo: "/logos/your-file.png"`. Crop away empty margins first, so the logo shows large, and keep the width around 640 pixels. If the image has a coloured background, set `logoBackground` to that colour, for example `"#161d27"`. Use `logoFit: "cover"` only for artwork with a gradient background, since it may crop the edges.
+
 To update or remove a club, edit or delete its file. Please only describe a club accurately. If you are not part of the club, check with its team before changing how it describes itself.
 
 ## Posting news

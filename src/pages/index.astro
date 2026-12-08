@@ -16,17 +16,23 @@ const sameAs = site.social.map((item) => item.url).filter((url) => url !== "");
 
 <Layout title={HOME_TITLE} description={HOME_DESCRIPTION} structuredData={homeSchema(Astro.site!, clubs, sameAs)}>
   <header class="hero page-block">
-    <p class="eyebrow">Nepal College of Information Technology · Balkumari, Lalitpur</p>
     <h1 class="hero-title">Student clubs at <span class="nowrap">NCIT</span></h1>
-    <p class="hero-lede">
-      Every club at Nepal College of Information Technology in one place. See what each one does, then find out how to
-      join.
-    </p>
-    <p class="hero-meta">{clubs.length} clubs · Run by students · Open source</p>
+    <p class="hero-lede">See what each club at Nepal College of Information Technology does and how to join.</p>
   </header>
 
+  {
+    site.social.length > 0 && (
+      <section class="page-block" aria-labelledby="online-heading">
+        <h2 class="section-title" id="online-heading">NCIT online</h2>
+        <ul class="social-grid">
+          {site.social.map((item) => <SocialCard {...item} />)}
+        </ul>
+      </section>
+    )
+  }
+
   <section class="page-block" id="clubs" aria-labelledby="clubs-heading">
-    <h2 class="section-title" id="clubs-heading">Find a club</h2>
+    <h2 class="section-title" id="clubs-heading">Clubs</h2>
 
     <div class="filters" id="filters" hidden>
       <label class="visually-hidden" for="club-search">Search clubs</label>
@@ -48,18 +54,6 @@ const sameAs = site.social.map((item) => item.url).filter((url) => url !== "");
     </ul>
     <p class="empty-state" id="no-results" hidden>No club matches that. Try a different word or clear the filter.</p>
   </section>
-
-  {
-    site.social.length > 0 && (
-      <section class="page-block" aria-labelledby="online-heading">
-        <h2 class="section-title" id="online-heading">NCIT online</h2>
-        <p class="section-lede">Where the college community is active. Follow these for announcements and events.</p>
-        <ul class="card-grid social-grid">
-          {site.social.map((item) => <SocialCard {...item} />)}
-        </ul>
-      </section>
-    )
-  }
 
   <script>
     // Search and category filter. Without JavaScript the full list still shows.

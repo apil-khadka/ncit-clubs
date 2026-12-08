@@ -3,6 +3,8 @@
 
 import type { Club } from "../lib/content";
 import { cardSummary } from "../lib/content";
+import { linkKind } from "../lib/format";
+import ClubLogo from "./ClubLogo.astro";
 import SocialIcon from "./SocialIcon.astro";
 
 interface Props {
@@ -10,35 +12,29 @@ interface Props {
 }
 
 const { club } = Astro.props;
-const { name, fullName, category, founded, logo, links } = club.data;
+const { name, fullName, category, founded, links } = club.data;
+// One icon per kind of link, so a card never shows two identical icons. The club page lists them all.
+const icons = links.filter(
+  (link, index) => links.findIndex((other) => linkKind(other.url, other.label) === linkKind(link.url, link.label)) === index,
+);
 // Lower case text the search box looks through.
 const searchText = [name, fullName, category, club.data.summary].filter(Boolean).join(" ").toLowerCase();
 ---
 
 <li class="club-card" data-category={category ?? "Other"} data-search={searchText}>
   <article>
-    {
-      logo && (
-        <div class="card-logo-wrap">
-          <img class="card-logo" src={logo} alt={`${name} logo`} loading="lazy" decoding="async" />
-        </div>
-      )
-    }
-    <p class="card-tag">
-      <span>{category ?? "Club"}</span>
-      {founded && <span class="card-year">Since {founded}</span>}
-    </p>
-    <h3 class="card-title">
-      <a class="card-link" href={`/clubs/${club.id}/`}>{name}</a>
-    </h3>
-    {fullName && fullName !== name && <p class="card-fullname">{fullName}</p>}
-    <p class="card-summary">{cardSummary(club)}</p>
-    <div class="card-footer">
-      <p class="card-more" aria-hidden="true"><span class="card-more-text">Read more</span> <span class="arrow">→</span></p>
+    <ClubLogo club={club} />
+    <div class="card-body">
+      <h3 class="card-title">
+        <a class="card-link" href={`/clubs/${club.id}/`}>{name}</a>
+      </h3>
+      <p class="card-meta">{category ?? "Club"}{founded && `, since ${founded}`}</p>
+      {fullName && fullName !== name && <p class="card-fullname">{fullName}</p>}
+      <p class="card-summary">{cardSummary(club)}</p>
       {
-        links.length > 0 && (
-          <div class="card-social" aria-label={`${name} links`}>
-            {links.map((link) => {
+        icons.length > 0 && (
+          <div class="card-social">
+            {icons.map((link) => {
               const isMail = link.url.startsWith("mailto:");
               return (
                 <a
@@ -49,7 +45,7 @@ const searchText = [name, fullName, category, club.data.summary].filter(Boolean)
                   aria-label={`${name} ${link.label}`}
                   title={link.label}
                 >
-                  <SocialIcon url={link.url} label={link.label} size={17} />
+                  <SocialIcon url={link.url} label={link.label} size={18} />
                 </a>
               );
             })}

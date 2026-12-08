@@ -1,0 +1,33 @@
+---
+// The logo panel used on club cards and club pages. Clubs without a logo get their initials.
+
+import type { Club } from "../lib/content";
+
+interface Props {
+  club: Club;
+  // Set on the club page, where the logo is the first thing to load.
+  eager?: boolean;
+}
+
+const { club, eager = false } = Astro.props;
+const { name, logo, logoBackground, logoFit } = club.data;
+
+const initials = name
+  .split(" ")
+  .filter((word) => word !== "NCIT")
+  .map((word) => word[0])
+  .join("")
+  .slice(0, 3);
+---
+
+{
+  logo ? (
+    <div class:list={["logo-panel", { "is-cover": logoFit === "cover" }]} style={`--logo-bg: ${logoBackground}`}>
+      <img src={logo} alt={`${name} logo`} loading={eager ? "eager" : "lazy"} decoding="async" />
+    </div>
+  ) : (
+    <div class="logo-panel is-initials" aria-hidden="true">
+      <span>{initials}</span>
+    </div>
+  )
+}

@@ -8,3 +8,12 @@ export function formatDate(date: Date): string {
     timeZone: "UTC",
   });
 }
+
+// Which icon a link gets.
+export function linkKind(url: string, label: string): "facebook" | "instagram" | "email" | "website" {
+  const text = `${url} ${label}`.toLowerCase();
+  if (text.includes("facebook")) return "facebook";
+  if (text.includes("instagram")) return "instagram";
+  if (url.startsWith("mailto:") || text.includes("email")) return "email";
+  return "website";
+}

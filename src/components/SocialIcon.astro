@@ -1,6 +1,8 @@
 ---
 // Renders a social media or link icon based on the link URL or label.
 
+import { linkKind } from "../lib/format";
+
 interface Props {
   url: string;
   label: string;
@@ -8,17 +10,7 @@ interface Props {
 }
 
 const { url, label, size = 18 } = Astro.props;
-const lowerUrl = url.toLowerCase();
-const lowerLabel = label.toLowerCase();
-
-const kind =
-  lowerUrl.includes("facebook.com") || lowerLabel.includes("facebook")
-    ? "facebook"
-    : lowerUrl.includes("instagram.com") || lowerLabel.includes("instagram")
-      ? "instagram"
-      : lowerUrl.startsWith("mailto:") || lowerLabel.includes("email")
-        ? "email"
-        : "website";
+const kind = linkKind(url, label);
 ---
 
 {

@@ -3,6 +3,7 @@ fullName: "AWS Student Builder Group at NCIT"
 category: "Technical"
 order: 60
 logo: "/logos/AWS.png"
+logoBackground: "#161d27"
 summary: "A student community at NCIT for learning cloud computing with Amazon Web Services through projects and workshops."
 description: |
   AWS Cloud Clubs are student-led communities supported by Amazon Web Services. They are a way for students to learn cloud computing together, through hands-on projects, workshops and practice with real cloud tools.

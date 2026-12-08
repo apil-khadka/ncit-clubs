@@ -1,4 +1,4 @@
-# TODO: ask the chapter for its real events, founding year and sign up link, then replace the general text below.
+# TODO: ask the chapter for its real events and founding year, then replace the general text below.
 name: "IEEE NCIT Computer Society"
 fullName: "IEEE Computer Society, NCIT Student Branch Chapter"
 category: "Technical"
@@ -12,9 +12,12 @@ description: |
 
   This page gives the general picture. The chapter has not yet sent us its own list of events and activities.
 activities: []
-howToJoin: "Start with the IEEE NCIT Student Branch membership page, then ask the branch about the Computer Society chapter."
+howToJoin: "Become an IEEE student member and add the Computer Society during IEEE registration. The chapter's membership page has the steps."
+join: "https://ieee-cs.ncit.edu.np/membership"
 links:
+  - label: "Website"
+    url: "https://ieee-cs.ncit.edu.np/"
   - label: "Email"
-    url: "mailto:ieee-cs@ncit.edu.np"
+    url: "mailto:ieeecs@ncit.edu.np"
   - label: "IEEE NCIT Student Branch"
     url: "https://studentbranches.ieee.org/np-ncit"

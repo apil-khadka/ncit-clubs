@@ -1,7 +1,8 @@
-# TODO: ask the alumni group for its real name, activities and how graduates sign up.
+# TODO: ask the alumni group for its activities and how graduates sign up.
 name: "NCIT Alumni Network"
 category: "Alumni"
 order: 80
+logo: "/logos/NCITAlumni.png"
 summary: "Keeps NCIT graduates connected with each other and with current students, for advice, referrals and real stories."
 description: |
   The NCIT Alumni Network connects people who have graduated from NCIT with each other and with students still on campus. NCIT has thousands of graduates now working in Nepal and abroad, and the network is a way to keep that group in touch.
@@ -10,4 +11,7 @@ description: |
 
   This page gives the general picture. The network has not yet sent us its own details.
 activities: []
-howToJoin: "We do not have a sign up link yet. Suggest an edit if you know how alumni join."
+howToJoin: "We do not have a sign up link yet. Follow the network's Facebook page for updates."
+links:
+  - label: "Facebook"
+    url: "https://www.facebook.com/people/NCIT-Alumni-Network/61597132238827/"

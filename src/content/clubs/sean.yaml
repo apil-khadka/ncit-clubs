@@ -1,8 +1,10 @@
 name: "SEAN"
-fullName: "Software Department Club"
+fullName: "Software Engineering Arcane Network"
 category: "Technical"
 order: 40
 logo: "/logos/SEAN.png"
+logoBackground: "#080d23"
+logoFit: "cover"
 summary: "The Software Engineering Department club at NCIT for people who like building software."
 description: ""
 links:
