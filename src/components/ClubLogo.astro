@@ -23,7 +23,18 @@ const initials = name
 {
   logo ? (
     <div class:list={["logo-panel", { "is-cover": logoFit === "cover" }]} style={`--logo-bg: ${logoBackground}`}>
-      <img src={logo} alt={`${name} logo`} loading={eager ? "eager" : "lazy"} decoding="async" />
+      <picture>
+        {logo.toLowerCase().endsWith(".png") && (
+          <source srcset={logo.replace(/\.png$/i, ".webp")} type="image/webp" />
+        )}
+        <img
+          src={logo}
+          alt={`${name} logo`}
+          loading={eager ? "eager" : "lazy"}
+          fetchpriority={eager ? "high" : undefined}
+          decoding="async"
+        />
+      </picture>
     </div>
   ) : (
     <div class="logo-panel is-initials" aria-hidden="true">
@@ -31,3 +42,37 @@ const initials = name
     </div>
   )
 }
+
+<script>
+  const images = document.querySelectorAll<HTMLImageElement>(".logo-panel img");
+
+  function showSkeletonUntilLoaded(image: HTMLImageElement) {
+    const panel = image.closest<HTMLElement>(".logo-panel");
+    if (!panel || image.complete) return;
+
+    panel.setAttribute("aria-busy", "true");
+
+    const finish = () => panel.setAttribute("aria-busy", "false");
+    image.addEventListener("load", finish, { once: true });
+    image.addEventListener("error", finish, { once: true });
+  }
+
+  const observer =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              observer.unobserve(entry.target);
+              showSkeletonUntilLoaded(entry.target as HTMLImageElement);
+            }
+          },
+          { rootMargin: "200px" },
+        )
+      : undefined;
+
+  for (const image of images) {
+    if (image.loading === "eager") showSkeletonUntilLoaded(image);
+    else observer?.observe(image);
+  }
+</script>
