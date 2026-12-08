@@ -457,36 +457,23 @@ a {
 
 /* Club page */
 
-.club-page {
-  padding-top: clamp(24px, 4vw, 40px);
-}
-
-.breadcrumbs ol {
-  display: flex;
-  flex-wrap: wrap;
+.back-button {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
-  margin: 0 0 28px;
-  padding: 0;
-  list-style: none;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--slate);
+  min-height: 44px;
+  margin-bottom: 20px;
+  padding: 8px 18px 8px 14px;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--panel);
+  border: 2px solid var(--rule);
+  border-radius: 999px;
+  transition: border-color 0.15s ease;
 }
 
-.breadcrumbs li + li::before {
-  content: "/";
-  margin-right: 8px;
-  color: var(--rule);
-}
-
-.breadcrumbs a {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-.breadcrumbs a:hover {
-  text-decoration-color: currentColor;
+.back-button:hover {
+  border-color: var(--ink);
 }
 
 .club-head {
@@ -605,11 +592,6 @@ a {
 }
 
 /* News */
-
-.post-back {
-  margin: 0 0 20px;
-  font-weight: 600;
-}
 
 .section-head {
   margin-bottom: 28px;
@@ -879,18 +861,8 @@ a {
   }
 
   /* Club page */
-  .club-page {
-    padding-top: 8px;
-  }
-
-  .breadcrumbs ol {
-    align-items: center;
-    margin-bottom: 8px;
-  }
-
-  .breadcrumbs a {
-    display: inline-block;
-    padding-block: 12px;
+  .back-button {
+    margin-bottom: 14px;
   }
 
   .page-title {

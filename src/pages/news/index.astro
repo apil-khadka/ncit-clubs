@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import BackButton from "../../components/BackButton.astro";
 import NewsCard from "../../components/NewsCard.astro";
 import { getPublishedNews } from "../../lib/content";
 import { breadcrumbSchema } from "../../lib/seo";
@@ -13,7 +14,7 @@ const posts = await getPublishedNews();
   structuredData={[breadcrumbSchema(Astro.site!, [{ name: "NCIT Clubs", path: "/" }, { name: "News", path: "/news/" }])]}
 >
   <section class="page-block news-page">
-    <p class="post-back"><a href="/">← All clubs</a></p>
+    <BackButton href="/" />
     <div class="section-head">
       <h1 class="page-title">News from the clubs</h1>
     </div>

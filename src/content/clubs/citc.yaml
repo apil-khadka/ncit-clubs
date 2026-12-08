@@ -5,17 +5,21 @@ order: 30
 logo: "/logos/CITC.png"
 summary: "The official tech club of NCIT's Computer Engineering Department. Expos, workshops, CTF and hands-on projects."
 description: |
-  CITC, the Computer Engineering Innovation and Tech Club, is the official tech club of the Computer Engineering Department at NCIT. It is built around learning, innovation and working together on real projects.
+  CITC, the Computer Engineering Innovation and Tech Club, is the official tech club of the Computer Engineering Department at NCIT. It is run by computer engineering students who learn and build together, under the motto "Innovate. Connect. Transform."
 
-  The club runs events through the year, from project expos and training sessions to competitions. Recent ones include an IoT Project Expo, an AI photo generation competition, an IoT hardware workshop run with an outside training partner, and KAVACH, an inter-college Capture the Flag cybersecurity competition.
+  The club runs multi-day lab workshops on embedded systems, IoT and web development, and competitions with judging and prizes. It also holds orientation and introductory sessions for students who are just starting out.
 
-  Open invitations and event registrations are posted on the club website, so that is the best place to check before an event.
+  KAVACH 2026, its inter-college Capture the Flag cybersecurity competition, was organised with Nepal Tek Community, with Y3TI@SEC as technical partner. Upcoming events and registrations are posted on the club website.
 activities:
+  - "KAVACH 2026, an inter-college Capture the Flag competition (July 2026)"
+  - "CTF 101, a beginner's session on Capture the Flag (June 2026)"
+  - "Revah Coding Competition (June 2026)"
+  - "Six day IoT hardware workshop with the Department of Computer Engineering (February 2026)"
+  - "Prompt to Image, an AI creativity competition (January 2026)"
+  - "Kickstart Your Tech Journey, an orientation session (December 2025)"
   - "IoT Project Expo"
-  - "KAVACH, an inter-college Capture the Flag cybersecurity competition"
-  - "AI and IoT workshops and training sessions"
-  - "Competitions and community drives"
-howToJoin: "Watch for open invitations and event registrations on the club website."
+howToJoin: "Open to NCIT students. Fill in the sign up form on the club website, or just show up for the next workshop or competition. No prior club membership is needed."
+join: "https://citc.ncit.edu.np/join"
 links:
   - label: "Website"
     url: "https://citc.ncit.edu.np/"
@@ -23,3 +27,9 @@ links:
     url: "https://www.facebook.com/citc.ncit"
   - label: "Instagram"
     url: "https://www.instagram.com/citc.ncit/"
+  - label: "LinkedIn"
+    url: "https://www.linkedin.com/company/citc-ncit"
+  - label: "GitHub"
+    url: "https://github.com/CITC-Club"
+  - label: "Email"
+    url: "mailto:citc@ncit.edu.np"

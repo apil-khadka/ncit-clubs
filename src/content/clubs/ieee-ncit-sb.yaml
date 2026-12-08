@@ -5,18 +5,22 @@ order: 10
 logo: "/logos/IEEENCIT.png"
 summary: "The NCIT branch of IEEE, the world's largest technical organization. Workshops, leadership roles and a global professional network."
 description: |
-  The IEEE NCIT Student Branch is the college's chapter of IEEE, the world's largest technical professional organization. It is run by students and gives NCIT students a direct line to IEEE's global community of engineers, researchers and professionals.
+  The IEEE NCIT Student Branch is the college's branch of IEEE, the world's largest technical professional organization. It is part of IEEE Region 10 and the Nepal Section, and its branch code is STB98471.
 
-  Members can take part in technical workshops and talks, take on leadership roles in the branch, and reach international conferences and professional networks that are hard to find from inside a single college.
+  Members meet to learn, build projects and take part in IEEE activities. The branch aims to give students practice in software, electronics and other engineering skills, connect them with peers, alumni and IEEE professionals, and promote ethical engineering.
 
-  The branch also hosts IEEE Computer Society activity at NCIT. See the IEEE NCIT Computer Society page for that.
+  Branch activities can include IEEEXtreme, IEEE Day, IEEE SIGHT humanitarian projects and Women in Engineering events. Confirmed events are listed on the branch website.
+
+  The branch also has an IEEE Computer Society chapter. See the IEEE NCIT Computer Society page for that.
 activities:
-  - "Technical workshops and talks"
+  - "Technical workshops and student projects"
+  - "IEEEXtreme programming competition"
+  - "IEEE Day"
+  - "Women in Engineering events"
+  - "IEEE SIGHT humanitarian technology projects"
   - "Leadership roles inside the branch"
-  - "Access to IEEE's global resources and conferences"
-  - "Professional networking with IEEE members"
-howToJoin: "Sign up on the membership page of the branch website. You become an IEEE student member, so there is an annual IEEE membership fee to check on that page."
-join: "https://studentbranches.ieee.org/np-ncit/membership/"
+howToJoin: "Choose student membership on the IEEE portal, enter NCIT as your institution and use branch code STB98471. IEEE shows the current dues before you pay. Membership and taking part in branch activities are separate, so check each event for its own rules."
+join: "https://ieee.ncit.edu.np/membership"
 links:
   - label: "Website"
     url: "https://ieee.ncit.edu.np/"
@@ -24,5 +28,9 @@ links:
     url: "https://www.facebook.com/profile.php?id=61571442181901"
   - label: "Instagram"
     url: "https://www.instagram.com/ieee.ncit/"
+  - label: "LinkedIn"
+    url: "https://www.linkedin.com/company/ieee-ncit"
+  - label: "Email"
+    url: "mailto:ieee@ncit.edu.np"
   - label: "IEEE Branch Page"
     url: "https://studentbranches.ieee.org/np-ncit"

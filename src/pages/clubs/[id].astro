@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import ClubCard from "../../components/ClubCard.astro";
+import BackButton from "../../components/BackButton.astro";
 import ClubLogo from "../../components/ClubLogo.astro";
 import SocialIcon from "../../components/SocialIcon.astro";
 import { getClubs, getSite, hasContent, paragraphs } from "../../lib/content";
@@ -36,12 +37,7 @@ const structuredData = [
 
 <Layout title={clubTitle(club)} description={clubDescription(club)} noindex={!complete} structuredData={structuredData}>
   <article class="page-block club-page">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/">NCIT Clubs</a></li>
-        <li aria-current="page">{d.name}</li>
-      </ol>
-    </nav>
+    <BackButton href="/#clubs" />
 
     <header class="club-head">
       <ClubLogo club={club} eager />

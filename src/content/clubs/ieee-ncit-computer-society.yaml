@@ -1,4 +1,4 @@
-# TODO: ask the chapter for its real events and founding year, then replace the general text below.
+# TODO: ask the chapter for its founding year, and add events once they are published.
 name: "IEEE NCIT Computer Society"
 fullName: "IEEE Computer Society, NCIT Student Branch Chapter"
 category: "Technical"
@@ -6,13 +6,18 @@ order: 20
 logo: "/logos/IEEENCITComputerSociety.png"
 summary: "The IEEE Computer Society chapter at NCIT, for students who want to go deeper into software, computing and research."
 description: |
-  The IEEE NCIT Computer Society is the chapter of the IEEE Computer Society at NCIT. The IEEE Computer Society is IEEE's community for computing and technology professionals, covering software, hardware, security, artificial intelligence and research.
+  The IEEE NCIT Computer Society is the NCIT student branch chapter of the IEEE Computer Society, IEEE's community for computing and information technology.
 
-  The chapter is for students who want to go further in computing than the classroom takes them: learning new tools, meeting people who share the interest, and connecting with the wider IEEE computing community.
+  The chapter focuses on software craftsmanship, competitive programming, systems design and open source collaboration. Its topics include algorithms and data structures, Linux and cloud platforms, backend architecture, artificial intelligence, data science and research.
 
-  This page gives the general picture. The chapter has not yet sent us its own list of events and activities.
-activities: []
-howToJoin: "Become an IEEE student member and add the Computer Society during IEEE registration. The chapter's membership page has the steps."
+  Students of all semesters are welcome to attend workshops, propose study circles and work together on technical projects. Confirmed events are listed on the chapter website.
+activities:
+  - "Coding, systems and architecture workshops led by students and alumni"
+  - "Preparing teams for IEEEXtreme and regional computing competitions"
+  - "Open source campus tools and technical tutorials"
+  - "Reading research papers and writing technical articles"
+  - "Peer mentoring, with seniors guiding juniors through first projects"
+howToJoin: "Join IEEE as a student member, then add the Computer Society during registration or to your existing membership. Not every chapter activity needs Computer Society membership, so check the event details."
 join: "https://ieee-cs.ncit.edu.np/membership"
 links:
   - label: "Website"
@@ -20,4 +25,4 @@ links:
   - label: "Email"
     url: "mailto:ieeecs@ncit.edu.np"
   - label: "IEEE NCIT Student Branch"
-    url: "https://studentbranches.ieee.org/np-ncit"
+    url: "https://ieee.ncit.edu.np/"
