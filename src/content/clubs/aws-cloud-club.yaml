@@ -1,8 +1,8 @@
-# TODO: confirm the NCIT chapter's real events, founding year and sign up link.
-name: "AWS Cloud Club"
-fullName: "AWS Cloud Club at NCIT"
+name: "AWS Builder Group"
+fullName: "AWS Student Builder Group at NCIT"
 category: "Technical"
 order: 60
+logo: "/logos/AWS.png"
 summary: "A student community at NCIT for learning cloud computing with Amazon Web Services through projects and workshops."
 description: |
   AWS Cloud Clubs are student-led communities supported by Amazon Web Services. They are a way for students to learn cloud computing together, through hands-on projects, workshops and practice with real cloud tools.
@@ -12,3 +12,6 @@ description: |
   This page describes the AWS Cloud Club program in general. The NCIT club has not yet sent us its own events.
 activities: []
 howToJoin: "We do not have a sign up link yet. Suggest an edit if you know how to join."
+links:
+  - label: "Facebook"
+    url: "https://www.facebook.com/awsstudentbuildergroupatncit"

@@ -1,9 +1,9 @@
-# TODO: check that the Facebook group link still works, it comes from an older NOSK page.
 name: "NOSK"
 fullName: "Nepal Open Source Klub"
 category: "Open source"
 order: 70
 founded: 2008
+logo: "/logos/NOSK.png"
 summary: "The Nepal Open Source Klub, started at NCIT in 2008. Free and open source software, workshops, hackathons and Software Freedom Day."
 description: |
   NOSK, the Nepal Open Source Klub, started at NCIT in 2008 and is one of the longest running student communities on campus. Its goal is to promote free and open source software: helping people start using it, teaching the tools, and building a community that develops software together.
@@ -20,6 +20,6 @@ activities:
 howToJoin: "Open to everyone. Join the community group and come along to an event."
 links:
   - label: "Website"
-    url: "https://nosk.org.np"
-  - label: "Facebook group"
-    url: "https://www.facebook.com/groups/nosklub/"
+    url: "https://nosk.org.np/"
+  - label: "Facebook"
+    url: "https://www.facebook.com/nosklub"

@@ -1,0 +1,13 @@
+name: "NTK"
+fullName: "Nepal Tek Community"
+category: "Technical"
+order: 75
+logo: "/logos/NTK.png"
+summary: "Nepal Tek Community at NCIT, connecting students around technology and community events."
+description: ""
+links:
+  - label: "Website"
+    url: "https://tekcommunity.ncit.edu.np/"
+  - label: "Facebook"
+    url: "https://www.facebook.com/ntkcommunity"
+

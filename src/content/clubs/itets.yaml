@@ -1,0 +1,11 @@
+name: "ITETS"
+fullName: "IT Department Club"
+category: "Technical"
+order: 35
+logo: "/logos/ITETS.png"
+summary: "The student club of NCIT's Information Technology Department."
+description: ""
+links:
+  - label: "Facebook"
+    url: "https://www.facebook.com/itets.ncit"
+

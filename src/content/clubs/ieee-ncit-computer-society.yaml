@@ -3,6 +3,7 @@ name: "IEEE NCIT Computer Society"
 fullName: "IEEE Computer Society, NCIT Student Branch Chapter"
 category: "Technical"
 order: 20
+logo: "/logos/IEEENCITComputerSociety.png"
 summary: "The IEEE Computer Society chapter at NCIT, for students who want to go deeper into software, computing and research."
 description: |
   The IEEE NCIT Computer Society is the chapter of the IEEE Computer Society at NCIT. The IEEE Computer Society is IEEE's community for computing and technology professionals, covering software, hardware, security, artificial intelligence and research.
@@ -13,5 +14,7 @@ description: |
 activities: []
 howToJoin: "Start with the IEEE NCIT Student Branch membership page, then ask the branch about the Computer Society chapter."
 links:
+  - label: "Email"
+    url: "mailto:ieee-cs@ncit.edu.np"
   - label: "IEEE NCIT Student Branch"
     url: "https://studentbranches.ieee.org/np-ncit"

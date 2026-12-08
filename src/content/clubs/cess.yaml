@@ -1,0 +1,11 @@
+name: "CESS"
+fullName: "Civil Department Club"
+category: "Technical"
+order: 50
+logo: "/logos/CESS.png"
+summary: "The Civil Engineering Department club at NCIT."
+description: ""
+links:
+  - label: "Facebook"
+    url: "https://www.facebook.com/profile.php?id=61584348300665"
+
