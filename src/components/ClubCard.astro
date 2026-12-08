@@ -3,19 +3,27 @@
 
 import type { Club } from "../lib/content";
 import { cardSummary } from "../lib/content";
+import SocialIcon from "./SocialIcon.astro";
 
 interface Props {
   club: Club;
 }
 
 const { club } = Astro.props;
-const { name, fullName, category, founded } = club.data;
+const { name, fullName, category, founded, logo, links } = club.data;
 // Lower case text the search box looks through.
 const searchText = [name, fullName, category, club.data.summary].filter(Boolean).join(" ").toLowerCase();
 ---
 
 <li class="club-card" data-category={category ?? "Other"} data-search={searchText}>
   <article>
+    {
+      logo && (
+        <div class="card-logo-wrap">
+          <img class="card-logo" src={logo} alt={`${name} logo`} loading="lazy" decoding="async" />
+        </div>
+      )
+    }
     <p class="card-tag">
       <span>{category ?? "Club"}</span>
       {founded && <span class="card-year">Since {founded}</span>}
@@ -25,6 +33,29 @@ const searchText = [name, fullName, category, club.data.summary].filter(Boolean)
     </h3>
     {fullName && fullName !== name && <p class="card-fullname">{fullName}</p>}
     <p class="card-summary">{cardSummary(club)}</p>
-    <p class="card-more" aria-hidden="true"><span class="card-more-text">Read more</span> <span class="arrow">→</span></p>
+    <div class="card-footer">
+      <p class="card-more" aria-hidden="true"><span class="card-more-text">Read more</span> <span class="arrow">→</span></p>
+      {
+        links.length > 0 && (
+          <div class="card-social" aria-label={`${name} links`}>
+            {links.map((link) => {
+              const isMail = link.url.startsWith("mailto:");
+              return (
+                <a
+                  class="card-social-link"
+                  href={link.url}
+                  target={isMail ? undefined : "_blank"}
+                  rel={isMail ? undefined : "noopener noreferrer"}
+                  aria-label={`${name} ${link.label}`}
+                  title={link.label}
+                >
+                  <SocialIcon url={link.url} label={link.label} size={17} />
+                </a>
+              );
+            })}
+          </div>
+        )
+      }
+    </div>
   </article>
 </li>
