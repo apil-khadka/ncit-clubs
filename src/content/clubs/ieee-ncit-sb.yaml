@@ -1,0 +1,10 @@
+name: "IEEE NCIT Student Branch"
+category: "Technical"
+order: 10
+description: "The NCIT branch of IEEE, the world's largest technical organization. It connects students with global IEEE resources, workshops and a professional network."
+activities: "Technical workshops, global IEEE resources, leadership roles and international conferences."
+howToJoin: "Sign up on the membership page of the branch website."
+join: "https://studentbranches.ieee.org/np-ncit/membership/"
+links:
+  - label: "Website"
+    url: "https://studentbranches.ieee.org/np-ncit"

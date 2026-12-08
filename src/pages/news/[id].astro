@@ -1,0 +1,33 @@
+---
+import { getEntry, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { getPublishedNews } from "../../lib/content";
+import { formatDate } from "../../lib/format";
+
+// Build one page for every published post.
+export async function getStaticPaths() {
+  const posts = await getPublishedNews();
+
+  return posts.map(function (post) {
+    return { params: { id: post.id }, props: { post } };
+  });
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const club = post.data.club ? await getEntry(post.data.club) : undefined;
+---
+
+<Layout title={post.data.title} description={post.data.summary}>
+  <article class="page-block post">
+    <p class="post-back"><a href="/news/">All news</a></p>
+    <h1 class="page-title">{post.data.title}</h1>
+    <p class="news-meta">
+      <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      {club && <span class="news-club">{club.data.name}</span>}
+    </p>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Layout>

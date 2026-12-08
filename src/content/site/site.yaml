@@ -1,0 +1,10 @@
+# Settings used across the whole site.
+
+facebookName: "NCIT Society"
+
+# Paste the NCIT Society Facebook page link between the quotes, for example
+# "https://www.facebook.com/yourpage". Until then every Facebook button shows as unavailable.
+facebookUrl: ""
+
+# Where the code lives. The footer and every "Suggest an edit" link point here.
+repoUrl: "https://github.com/apil-khadka/ncit-clubs"

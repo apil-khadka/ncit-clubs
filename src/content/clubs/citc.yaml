@@ -1,0 +1,9 @@
+name: "CITC"
+category: "Technical"
+order: 30
+description: "The Computer Engineering Innovation and Tech Club is the official tech club of the Computer Engineering Department, focused on learning, innovation and collaboration."
+activities: "IoT project expos, the KAVACH Capture the Flag cybersecurity competition and hands on workshops."
+howToJoin: "Watch for open invitations and event registrations on the club website."
+links:
+  - label: "Website"
+    url: "https://citc.ncit.edu.np"

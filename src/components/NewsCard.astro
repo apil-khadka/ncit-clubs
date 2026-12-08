@@ -1,0 +1,25 @@
+---
+// One news item in a list. Used on the home page and on the news page.
+
+import { getEntry } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "../lib/format";
+
+interface Props {
+  post: CollectionEntry<"news">;
+}
+
+const { post } = Astro.props;
+const club = post.data.club ? await getEntry(post.data.club) : undefined;
+---
+
+<li class="news-card">
+  <p class="news-meta">
+    <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+    {club && <span class="news-club">{club.data.name}</span>}
+  </p>
+  <h3 class="news-title">
+    <a href={`/news/${post.id}/`}>{post.data.title}</a>
+  </h3>
+  <p class="news-summary">{post.data.summary}</p>
+</li>

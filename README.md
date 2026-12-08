@@ -1,0 +1,29 @@
+# NCIT Clubs
+
+NCIT Clubs is a small website that lists every student club at Nepal College of Information Technology, what each club does and how to join it. It also has a news section where clubs can post announcements. Most NCITians follow NCIT Society on Facebook, so the site sends people there for day to day updates and keeps the detail here.
+
+The site is built with Astro and is completely static, which makes it fast, cheap to host and easy to move. All of the content lives in plain text files, so you can improve it without writing any code.
+
+## Changing the content
+
+Every club is one YAML file in `src/content/clubs`, and every news post is one Markdown file in `src/content/news`. The file name becomes the address, so `src/content/clubs/citc.yaml` is the club at `/#citc`. Settings that apply to the whole site, such as the NCIT Society Facebook link, are in `src/content/site/site.yaml`.
+
+If you only want to fix a typo or add a link, open the club's page on the live site and use the "Suggest an edit to this club" link under its details. GitHub opens the right file in its editor and walks you through sending the change for review. The full steps for adding a club or a news post are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+The content is checked every time the site builds. If a club has a wrong category, a link that is not a real address or a news post with no summary, the build stops and says which file and which field to fix, so mistakes cannot reach the live site.
+
+## Running it on your computer
+
+You need Node.js 22.23.4 or newer. Install the packages once with `npm install`, then start the site with `npm run dev` and open the address it prints. Changes to any file show up in the browser straight away. Before sending a change, run `npm run check` and `npm run build`. Both must finish without errors, and the same two commands run automatically on every pull request.
+
+## How the project is laid out
+
+The content collections and their rules are defined in `src/content.config.ts`. Pages are in `src/pages`, the pieces they share are in `src/components` and `src/layouts`, and the small helpers that read and sort content are in `src/lib`. All of the styling is in `src/styles/global.css`, and the colours and fonts are set once at the top of that file.
+
+## Hosting
+
+Any static host works. On Vercel, import the repository and keep the defaults, since Astro is detected automatically. To host it yourself, for example with Dokploy, use the included Dockerfile. It builds the site and serves it with nginx on port 80. If the site moves to a new address, update `site` in `astro.config.mjs` and `repoUrl` in `src/content/site/site.yaml`.
+
+## Contributing and license
+
+Everyone at NCIT is welcome to help, whether you run a club, write posts or build features. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) first. The project is released under the [MIT License](LICENSE).

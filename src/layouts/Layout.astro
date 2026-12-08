@@ -1,0 +1,70 @@
+---
+// The frame around every page: head tags, header, footer.
+
+import "../styles/global.css";
+import { getSite } from "../lib/content";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const site = await getSite();
+
+const pageTitle = title === "NCIT Clubs" ? title : `${title} | NCIT Clubs`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="theme-color" content="#12213f" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the content</a>
+
+    <header class="site-header">
+      <a class="brand" href="/">NCIT Clubs</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#clubs">Clubs</a>
+        <a href="/news/">News</a>
+        {
+          site.facebookUrl !== "" && (
+            <a class="nav-facebook" href={site.facebookUrl} target="_blank" rel="noopener noreferrer">
+              {site.facebookName} on Facebook
+            </a>
+          )
+        }
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        NCIT Clubs is open source. Anyone can fix a club or add a news post on{" "}
+        <a href={site.repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>.
+      </p>
+    </footer>
+  </body>
+</html>

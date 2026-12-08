@@ -1,0 +1,76 @@
+---
+// One club row. It opens and closes with the browser's built in <details> element,
+// so it works without any JavaScript.
+
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  club: CollectionEntry<"clubs">;
+  repoUrl: string;
+}
+
+const { club, repoUrl } = Astro.props;
+const data = club.data;
+
+const editUrl = `${repoUrl}/edit/main/src/content/clubs/${club.id}.yaml`;
+
+// The search box looks only at this text.
+const searchText = [data.name, data.category, data.description, data.activities]
+  .join(" ")
+  .toLowerCase();
+
+const hasLinks = data.join !== undefined || data.links.length > 0;
+---
+
+<li class="club-item" data-search={searchText}>
+  <details id={club.id}>
+    <summary class="club-toggle">
+      <span class="club-name">{data.name}</span>
+      {data.category && <span class="club-tag">{data.category}</span>}
+      <span class="club-mark" aria-hidden="true"></span>
+    </summary>
+
+    <div class="club-details">
+      <p class="club-description">{data.description || "Details coming soon."}</p>
+
+      {
+        data.activities && (
+          <div class="club-fact">
+            <h3 class="fact-title">What they do</h3>
+            <p class="fact-text">{data.activities}</p>
+          </div>
+        )
+      }
+
+      <div class="club-fact">
+        <h3 class="fact-title">How to join</h3>
+        <p class="fact-text">{data.howToJoin || "Join details coming soon."}</p>
+      </div>
+
+      {
+        hasLinks ? (
+          <div class="club-actions">
+            {data.join && (
+              <a class="button button-solid" href={data.join} target="_blank" rel="noopener noreferrer">
+                Join this club
+              </a>
+            )}
+            {data.links.map(function (link) {
+              return (
+                <a class="button button-outline" href={link.url} target="_blank" rel="noopener noreferrer">
+                  {link.label}
+                </a>
+              );
+            })}
+          </div>
+        ) : (
+          <p class="club-note">Links coming soon.</p>
+        )
+      }
+
+      <p class="club-edit">
+        <a href={editUrl} target="_blank" rel="noopener noreferrer">Suggest an edit to this club</a>
+      </p>
+    </div>
+  </details>
+</li>

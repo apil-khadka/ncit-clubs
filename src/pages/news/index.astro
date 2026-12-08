@@ -1,0 +1,27 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import NewsCard from "../../components/NewsCard.astro";
+import { getPublishedNews } from "../../lib/content";
+
+const posts = await getPublishedNews();
+---
+
+<Layout title="News" description="News and announcements from the student clubs at NCIT.">
+  <section class="page-block news-page">
+    <div class="section-head">
+      <h1 class="page-title">News</h1>
+    </div>
+
+    {
+      posts.length > 0 ? (
+        <ul class="news-list">
+          {posts.map(function (post) {
+            return <NewsCard post={post} />;
+          })}
+        </ul>
+      ) : (
+        <p class="empty-state">No news yet. Check back soon.</p>
+      )
+    }
+  </section>
+</Layout>

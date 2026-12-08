@@ -1,0 +1,22 @@
+{
+  "name": "ncit-clubs",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A directory of student clubs at NCIT, with a news section.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/check": "0.9.12",
+    "astro": "7.4.14",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,62 @@
+name: Add or update a club
+description: Tell us about a new club, or a change to an existing one. No coding needed.
+title: "Club: "
+labels: ["club"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the list accurate. Fill in what you know and leave the rest blank. A maintainer will turn this into a change on your behalf.
+  - type: input
+    id: club-name
+    attributes:
+      label: Club name
+      placeholder: Robotics Club
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this about?
+      options:
+        - A new club
+        - A change to an existing club
+        - A club that should be removed
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Technical
+        - Open source
+        - Alumni
+        - Social
+        - Other
+  - type: textarea
+    id: description
+    attributes:
+      label: What is the club about?
+      description: One or two plain sentences.
+  - type: textarea
+    id: activities
+    attributes:
+      label: What does the club do?
+      description: Events, workshops, competitions and regular sessions.
+  - type: textarea
+    id: how-to-join
+    attributes:
+      label: How does someone join?
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: The sign up form, website, Facebook page, Instagram and anything else students should open.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I am part of this club, or I have checked this with its team.
+          required: true

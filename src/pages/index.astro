@@ -1,0 +1,145 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ClubItem from "../components/ClubItem.astro";
+import NewsCard from "../components/NewsCard.astro";
+import FacebookButton from "../components/FacebookButton.astro";
+import { getClubs, getPublishedNews, getSite } from "../lib/content";
+
+const site = await getSite();
+const clubs = await getClubs();
+const latestNews = (await getPublishedNews()).slice(0, 3);
+
+const facebookLabel = `Join ${site.facebookName} on Facebook`;
+---
+
+<Layout
+  title="NCIT Clubs"
+  description="Every student club at NCIT, what each one does and how to join. Follow NCIT Society on Facebook for news and events."
+>
+  <section class="hero page-block">
+    <h1>
+      <span class="hero-wide">Find your club</span>
+      <span class="hero-narrow">at NCIT.</span>
+    </h1>
+    <p class="hero-lede">
+      Every student club on campus, what each one does and how to join it. Pick one and sign up.
+    </p>
+    <div class="hero-action">
+      <FacebookButton url={site.facebookUrl} label={facebookLabel} size="large" />
+      <p class="hero-note">
+        Most NCITians are already there, so it is the easiest way to keep up with every club.
+      </p>
+    </div>
+  </section>
+
+  <section class="directory page-block" id="clubs" aria-labelledby="clubs-title">
+    <div class="section-head">
+      <h2 id="clubs-title">Clubs <span class="count">{clubs.length}</span></h2>
+      <label class="search">
+        <span class="visually-hidden">Search clubs</span>
+        <input type="search" id="club-search" placeholder="Search clubs" autocomplete="off" />
+      </label>
+    </div>
+
+    <ul class="club-list">
+      {clubs.map(function (club) {
+        return <ClubItem club={club} repoUrl={site.repoUrl} />;
+      })}
+    </ul>
+
+    <p class="empty-state" id="empty-state" hidden>
+      No club matches that search. Try a shorter word, or clear the box to see every club.
+    </p>
+  </section>
+
+  {
+    latestNews.length > 0 && (
+      <section class="news-section page-block" aria-labelledby="news-title">
+        <div class="section-head">
+          <h2 id="news-title">Latest news</h2>
+          <a class="section-link" href="/news/">All news</a>
+        </div>
+        <ul class="news-list">
+          {latestNews.map(function (post) {
+            return <NewsCard post={post} />;
+          })}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="closing page-block" aria-labelledby="closing-title">
+    <h2 id="closing-title">Keep up with every club</h2>
+    <p>
+      {site.facebookName} on Facebook is where NCITians follow what is happening on campus. Join it to
+      see club news and events as they come.
+    </p>
+    <FacebookButton url={site.facebookUrl} label={facebookLabel} size="large" />
+  </section>
+
+  <div class="mobile-bar">
+    <FacebookButton url={site.facebookUrl} label={facebookLabel} />
+  </div>
+</Layout>
+
+<script>
+  // Small enhancements. The page is fully usable without any of this.
+
+  const searchInput = document.getElementById("club-search") as HTMLInputElement | null;
+  const emptyState = document.getElementById("empty-state");
+  const clubItems = Array.from(document.querySelectorAll<HTMLElement>(".club-item"));
+
+  // Hide the clubs that do not match what was typed in the search box.
+  function filterClubs() {
+    const query = (searchInput?.value ?? "").trim().toLowerCase();
+    let visibleCount = 0;
+
+    for (const item of clubItems) {
+      const searchText = item.dataset.search ?? "";
+      const matches = searchText.includes(query);
+      item.hidden = !matches;
+      if (matches) {
+        visibleCount += 1;
+      }
+    }
+
+    if (emptyState) {
+      emptyState.hidden = visibleCount > 0;
+    }
+  }
+
+  // A link like /#citc opens that club straight away.
+  function openClubFromHash() {
+    const id = window.location.hash.slice(1);
+    if (id === "") {
+      return;
+    }
+    const element = document.getElementById(id);
+    if (element instanceof HTMLDetailsElement) {
+      element.open = true;
+      element.scrollIntoView();
+    }
+  }
+
+  // On phones the Facebook bar sticks to the bottom of the screen.
+  // It stays hidden while the main button at the top of the page is visible.
+  function setupMobileBar() {
+    const bar = document.querySelector<HTMLElement>(".mobile-bar");
+    const heroButton = document.querySelector(".hero-action .button");
+
+    if (!bar || !heroButton || !("IntersectionObserver" in window)) {
+      return;
+    }
+
+    bar.classList.add("is-hidden");
+    const observer = new IntersectionObserver(function (entries) {
+      bar.classList.toggle("is-hidden", entries[0].isIntersecting);
+    });
+    observer.observe(heroButton);
+  }
+
+  searchInput?.addEventListener("input", filterClubs);
+  window.addEventListener("hashchange", openClubFromHash);
+  openClubFromHash();
+  setupMobileBar();
+</script>

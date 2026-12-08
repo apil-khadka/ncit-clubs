@@ -1,0 +1,12 @@
+# TODO: check that the Facebook group link still works, it comes from an older NOSK page.
+name: "NOSK"
+category: "Open source"
+order: 70
+description: "The Nepal Open Source Klub started at NCIT in 2008. It promotes free and open source software through workshops, competitions and Software Freedom Day."
+activities: "Software Freedom Day, the Noskathon hackathon and open source workshops."
+howToJoin: "Open to everyone. Join the community group and come along to an event."
+links:
+  - label: "Website"
+    url: "https://nosk.org.np"
+  - label: "Facebook group"
+    url: "https://www.facebook.com/groups/nosklub/"

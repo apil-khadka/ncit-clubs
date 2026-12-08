@@ -1,0 +1,29 @@
+name: Checks
+
+# Runs on every push to main and on every pull request.
+# A pull request cannot be trusted until both steps below are green.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Check types and content
+        run: npm run check
+
+      - name: Build the site
+        run: npm run build
