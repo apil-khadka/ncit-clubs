@@ -28,6 +28,6 @@ const ready = url !== "";
   </h3>
   <p class="card-summary">{description}</p>
   <p class="card-more">
-    {ready ? <>{platform === "Website" ? "Visit website" : `Open on ${platform}`} <span aria-hidden="true">↗</span></> : "Link coming soon"}
+    {ready ? <>{platform === "Website" ? "Visit website" : `Open on ${platform}`} <span class="arrow" aria-hidden="true">↗</span></> : "Link coming soon"}
   </p>
 </li>

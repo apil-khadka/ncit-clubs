@@ -25,6 +25,6 @@ const searchText = [name, fullName, category, club.data.summary].filter(Boolean)
     </h3>
     {fullName && fullName !== name && <p class="card-fullname">{fullName}</p>}
     <p class="card-summary">{cardSummary(club)}</p>
-    <p class="card-more" aria-hidden="true">Read more <span>→</span></p>
+    <p class="card-more" aria-hidden="true"><span class="card-more-text">Read more</span> <span class="arrow">→</span></p>
   </article>
 </li>

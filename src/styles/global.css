@@ -54,6 +54,7 @@ html {
 }
 
 body {
+  -webkit-tap-highlight-color: transparent;
   margin: 0;
   background: var(--chalk);
   color: var(--ink);
@@ -287,13 +288,24 @@ a {
   flex: 1;
 }
 
-.club-card:hover,
 .club-card:focus-within,
-.social-card:not(.is-pending):hover,
 .social-card:not(.is-pending):focus-within {
-  transform: translateY(-3px);
   border-color: var(--marigold);
-  box-shadow: 0 10px 24px -14px rgba(18, 33, 63, 0.45);
+}
+
+@media (hover: hover) {
+  .club-card:hover,
+  .social-card:not(.is-pending):hover {
+    transform: translateY(-3px);
+    border-color: var(--marigold);
+    box-shadow: 0 10px 24px -14px rgba(18, 33, 63, 0.45);
+  }
+}
+
+.club-card:active,
+.social-card:not(.is-pending):active {
+  border-color: var(--marigold);
+  background: var(--tag-bg);
 }
 
 .social-card.is-pending {
@@ -370,14 +382,16 @@ a {
   font-weight: 700;
 }
 
-.card-more span {
+.card-more .arrow {
   display: inline-block;
   transition: transform 0.18s ease;
 }
 
-.club-card:hover .card-more span,
-.social-card:hover .card-more span {
-  transform: translateX(4px);
+@media (hover: hover) {
+  .club-card:hover .card-more .arrow,
+  .social-card:hover .card-more .arrow {
+    transform: translateX(4px);
+  }
 }
 
 .social-card.is-pending .card-more {
@@ -563,8 +577,13 @@ a {
   }
 }
 
+.edit-row {
+  margin-top: 28px;
+}
+
 .edit-link {
-  margin-top: 6px;
+  display: inline-block;
+  padding-block: 10px;
   font-family: var(--display);
   font-size: 0.88rem;
   font-weight: 600;
@@ -809,6 +828,249 @@ a {
 
 .footer-bottom p {
   margin: 0;
+}
+
+/* Phones.
+   The goal: a club card visible without scrolling, short cards, big tap targets,
+   and the join button near the top of every club page. */
+
+@media (max-width: 639px) {
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .page-block {
+    padding-block: 24px;
+  }
+
+  .hero {
+    padding-top: 28px;
+    padding-bottom: 4px;
+  }
+
+  .eyebrow {
+    margin-bottom: 12px;
+    font-size: 0.68rem;
+    letter-spacing: 0.09em;
+  }
+
+  .hero-title {
+    font-size: 2.45rem;
+  }
+
+  .hero-title::after {
+    width: 64px;
+    height: 6px;
+    margin-top: 14px;
+  }
+
+  .hero-lede {
+    margin-top: 16px;
+    font-size: 1.02rem;
+    line-height: 1.55;
+  }
+
+  .hero-meta {
+    margin-top: 12px;
+    font-size: 0.82rem;
+  }
+
+  .section-title {
+    margin-bottom: 14px;
+    font-size: 1.4rem;
+  }
+
+  /* Search and filters */
+  .filters {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .search {
+    max-width: none;
+    padding: 13px 16px;
+  }
+
+  /* One row of chips that scrolls sideways, instead of wrapping onto two lines */
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip {
+    flex: none;
+    min-height: 44px;
+    padding: 8px 18px;
+  }
+
+  /* Club cards become compact rows: text on the left, an arrow on the right */
+  .card-grid {
+    gap: 12px;
+  }
+
+  .club-card > article {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 12px;
+    align-items: center;
+    padding: 16px 14px 16px 18px;
+  }
+
+  .club-card .card-tag {
+    grid-column: 1;
+    margin: 0 0 8px;
+  }
+
+  .club-card .card-title {
+    grid-column: 1;
+    font-size: 1.2rem;
+  }
+
+  .club-card .card-fullname,
+  .club-card .card-more-text {
+    display: none;
+  }
+
+  .club-card .card-summary {
+    grid-column: 1;
+    display: -webkit-box;
+    margin: 6px 0 0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .club-card .card-more {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--slate);
+  }
+
+  .social-card {
+    padding: 16px 18px;
+  }
+
+  .social-card .card-summary {
+    margin: 6px 0 12px;
+    font-size: 0.95rem;
+  }
+
+  /* How to join: number on the left, text on the right */
+  .steps {
+    gap: 18px;
+  }
+
+  .steps li {
+    min-height: 40px;
+    padding-top: 0;
+    padding-left: 54px;
+  }
+
+  /* Club page */
+  .club-page {
+    padding-top: 8px;
+  }
+
+  .breadcrumbs ol {
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .breadcrumbs a {
+    display: inline-block;
+    padding-block: 12px;
+  }
+
+  .page-title {
+    font-size: clamp(1.7rem, 8vw, 2.2rem);
+  }
+
+  /* Club names can be long ("Computer Engineering Innovation and Tech Club") */
+  .club-head .page-title {
+    font-size: 1.75rem;
+    line-height: 1.12;
+  }
+
+  .club-head .card-tag {
+    margin-bottom: 12px;
+  }
+
+  .club-layout {
+    gap: 22px;
+    margin-top: 20px;
+  }
+
+  /* The join button comes right after the summary, before the long text */
+  .club-actions {
+    order: -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .club-actions .button {
+    flex: 1 1 140px;
+    min-height: 48px;
+  }
+
+  .prose h2 {
+    margin-top: 28px;
+    font-size: 1.3rem;
+  }
+
+  .related {
+    margin-top: 28px;
+    padding-top: 28px;
+  }
+
+  /* Footer: clubs list over the full width in two columns, the other two columns side by side */
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
+    padding-block: 36px 20px;
+  }
+
+  .footer-about {
+    grid-column: 1 / -1;
+  }
+
+  .footer-clubs {
+    grid-column: 1 / -1;
+  }
+
+  .footer-clubs ul {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+
+  .footer-col ul {
+    gap: 0;
+  }
+
+  .footer-col li > a,
+  .footer-col li > .footer-muted {
+    display: inline-block;
+    padding-block: 11px;
+    line-height: 1.3;
+  }
+
+  .footer-note a {
+    padding-block: 8px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

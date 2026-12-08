@@ -83,19 +83,21 @@ const structuredData = [
 
         <h2>How to join {d.name}</h2>
         <p>{d.howToJoin !== "" ? d.howToJoin : "We do not have a sign up link for this club yet."}</p>
+        <p class="edit-row"><a class="edit-link" href={editUrl} target="_blank" rel="noopener noreferrer">Suggest an edit to this page</a></p>
       </div>
 
-      <aside class="club-actions" aria-label="Links">
-        {d.join && <a class="button button-solid" href={d.join} target="_blank" rel="noopener noreferrer">Join this club</a>}
-        {
-          d.links.map((link) => (
-            <a class="button button-outline" href={link.url} target="_blank" rel="noopener noreferrer">
-              {link.label} <span aria-hidden="true">↗</span>
-            </a>
-          ))
-        }
-        <a class="edit-link" href={editUrl} target="_blank" rel="noopener noreferrer">Suggest an edit to this page</a>
-      </aside>
+      {
+        (d.join || d.links.length > 0) && (
+          <aside class="club-actions" aria-label="Links">
+            {d.join && <a class="button button-solid" href={d.join} target="_blank" rel="noopener noreferrer">Join this club</a>}
+            {d.links.map((link) => (
+              <a class="button button-outline" href={link.url} target="_blank" rel="noopener noreferrer">
+                {link.label} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </aside>
+        )
+      }
     </div>
 
     {
