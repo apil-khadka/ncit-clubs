@@ -1,0 +1,30 @@
+---
+// One club as a card. The whole card is a single link to the club's own page.
+
+import type { Club } from "../lib/content";
+import { cardSummary } from "../lib/content";
+
+interface Props {
+  club: Club;
+}
+
+const { club } = Astro.props;
+const { name, fullName, category, founded } = club.data;
+// Lower case text the search box looks through.
+const searchText = [name, fullName, category, club.data.summary].filter(Boolean).join(" ").toLowerCase();
+---
+
+<li class="club-card" data-category={category ?? "Other"} data-search={searchText}>
+  <article>
+    <p class="card-tag">
+      <span>{category ?? "Club"}</span>
+      {founded && <span class="card-year">Since {founded}</span>}
+    </p>
+    <h3 class="card-title">
+      <a class="card-link" href={`/clubs/${club.id}/`}>{name}</a>
+    </h3>
+    {fullName && fullName !== name && <p class="card-fullname">{fullName}</p>}
+    <p class="card-summary">{cardSummary(club)}</p>
+    <p class="card-more" aria-hidden="true">Read more <span>→</span></p>
+  </article>
+</li>

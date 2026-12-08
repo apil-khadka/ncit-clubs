@@ -1,0 +1,33 @@
+---
+// One place where NCIT is active online. Shows "Link coming soon" until a url is set in site.yaml.
+
+interface Props {
+  name: string;
+  platform: string;
+  description: string;
+  url: string;
+}
+
+const { name, platform, description, url } = Astro.props;
+const ready = url !== "";
+---
+
+<li class:list={["social-card", { "is-pending": !ready }]}>
+  <p class="card-tag"><span>{platform}</span></p>
+  <h3 class="card-title">
+    {
+      ready ? (
+        <a class="card-link" href={url} target="_blank" rel="noopener noreferrer">
+          {name}
+          <span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      ) : (
+        name
+      )
+    }
+  </h3>
+  <p class="card-summary">{description}</p>
+  <p class="card-more">
+    {ready ? <>{platform === "Website" ? "Visit website" : `Open on ${platform}`} <span aria-hidden="true">↗</span></> : "Link coming soon"}
+  </p>
+</li>

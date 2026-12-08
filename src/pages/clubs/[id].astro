@@ -1,0 +1,112 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ClubCard from "../../components/ClubCard.astro";
+import { getClubs, getSite, hasContent, paragraphs } from "../../lib/content";
+import { breadcrumbSchema, clubDescription, clubSchema, clubTitle } from "../../lib/seo";
+
+// Build one page for every club.
+export async function getStaticPaths() {
+  const clubs = await getClubs();
+  return clubs.map((club) => ({ params: { id: club.id }, props: { club, others: clubs.filter((c) => c.id !== club.id) } }));
+}
+
+const { club, others } = Astro.props;
+const site = await getSite();
+const d = club.data;
+const complete = hasContent(club);
+
+const body = paragraphs(d.description);
+// Up to three more clubs, preferring ones in the same category.
+const related = [...others.filter((c) => c.data.category === d.category), ...others.filter((c) => c.data.category !== d.category)]
+  .filter(hasContent)
+  .slice(0, 3);
+
+const editUrl = `${site.repoUrl}/edit/main/src/content/clubs/${club.id}.yaml`;
+
+const structuredData = [
+  breadcrumbSchema(Astro.site!, [
+    { name: "NCIT Clubs", path: "/" },
+    { name: d.name, path: `/clubs/${club.id}/` },
+  ]),
+  ...(complete ? [clubSchema(Astro.site!, club)] : []),
+];
+---
+
+<Layout title={clubTitle(club)} description={clubDescription(club)} noindex={!complete} structuredData={structuredData}>
+  <article class="page-block club-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">NCIT Clubs</a></li>
+        <li aria-current="page">{d.name}</li>
+      </ol>
+    </nav>
+
+    <header class="club-head">
+      <p class="card-tag">
+        <span>{d.category ?? "Club"}</span>
+        {d.founded && <span class="card-year">Since {d.founded}</span>}
+      </p>
+      <h1 class="page-title">{d.fullName ?? d.name}</h1>
+      {d.fullName && d.fullName !== d.name && <p class="club-short">Also known as {d.name}</p>}
+      {d.summary !== "" && <p class="hero-lede">{d.summary}</p>}
+    </header>
+
+    <div class="club-layout">
+      <div class="prose">
+        {
+          complete ? (
+            <>
+              <h2>About {d.name}</h2>
+              {body.map((text) => <p>{text}</p>)}
+            </>
+          ) : (
+            <>
+              <h2>About {d.name}</h2>
+              <p>
+                {d.name} is a student club at Nepal College of Information Technology. We do not have its details yet. If you know
+                the club, you can add them in a couple of minutes.
+              </p>
+            </>
+          )
+        }
+
+        {
+          d.activities.length > 0 && (
+            <>
+              <h2>What {d.name} does</h2>
+              <ul>
+                {d.activities.map((item) => <li>{item}</li>)}
+              </ul>
+            </>
+          )
+        }
+
+        <h2>How to join {d.name}</h2>
+        <p>{d.howToJoin !== "" ? d.howToJoin : "We do not have a sign up link for this club yet."}</p>
+      </div>
+
+      <aside class="club-actions" aria-label="Links">
+        {d.join && <a class="button button-solid" href={d.join} target="_blank" rel="noopener noreferrer">Join this club</a>}
+        {
+          d.links.map((link) => (
+            <a class="button button-outline" href={link.url} target="_blank" rel="noopener noreferrer">
+              {link.label} <span aria-hidden="true">↗</span>
+            </a>
+          ))
+        }
+        <a class="edit-link" href={editUrl} target="_blank" rel="noopener noreferrer">Suggest an edit to this page</a>
+      </aside>
+    </div>
+
+    {
+      related.length > 0 && (
+        <section class="related" aria-labelledby="related-heading">
+          <h2 class="section-title" id="related-heading">More clubs at NCIT</h2>
+          <ul class="card-grid">
+            {related.map((item) => <ClubCard club={item} />)}
+          </ul>
+        </section>
+      )
+    }
+  </article>
+</Layout>

@@ -1,10 +1,18 @@
 # Settings used across the whole site.
 
-facebookName: "NCIT Society"
-
-# Paste the NCIT Society Facebook page link between the quotes, for example
-# "https://www.facebook.com/yourpage". Until then every Facebook button shows as unavailable.
-facebookUrl: ""
+# Where the college community is active online. Each entry becomes a card in the
+# "NCIT online" section and a link in the footer.
+social:
+  - name: "NCIT Society"
+    platform: "Facebook"
+    description: "The student community page where most NCITians follow news, events and club announcements."
+    # TODO: paste the NCIT Society Facebook page link between the quotes, for example
+    # "https://www.facebook.com/yourpage". Until then the card shows "Link coming soon".
+    url: ""
+  - name: "NCIT official website"
+    platform: "Website"
+    description: "The college's own website, with admissions, departments, notices and contact details."
+    url: "https://ncit.edu.np"
 
 # Where the code lives. The footer and every "Suggest an edit" link point here.
 repoUrl: "https://github.com/apil-khadka/ncit-clubs"

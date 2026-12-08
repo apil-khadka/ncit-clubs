@@ -1,9 +1,22 @@
 # TODO: check that the Facebook group link still works, it comes from an older NOSK page.
 name: "NOSK"
+fullName: "Nepal Open Source Klub"
 category: "Open source"
 order: 70
-description: "The Nepal Open Source Klub started at NCIT in 2008. It promotes free and open source software through workshops, competitions and Software Freedom Day."
-activities: "Software Freedom Day, the Noskathon hackathon and open source workshops."
+founded: 2008
+summary: "The Nepal Open Source Klub, started at NCIT in 2008. Free and open source software, workshops, hackathons and Software Freedom Day."
+description: |
+  NOSK, the Nepal Open Source Klub, started at NCIT in 2008 and is one of the longest running student communities on campus. Its goal is to promote free and open source software: helping people start using it, teaching the tools, and building a community that develops software together.
+
+  Every year the club organises Software Freedom Day at NCIT, with talks, demos and workshops. Other events have included NOSKathon Lite, a hackathon in January 2025 with around 50 teams, the Noskode coding competition and an open source project exhibition.
+
+  NOSK is open to everyone interested in open source, not only NCIT students.
+activities:
+  - "Software Freedom Day at NCIT every year"
+  - "NOSKathon hackathons"
+  - "Noskode coding competition"
+  - "Open source project exhibition"
+  - "Workshops on open source tools"
 howToJoin: "Open to everyone. Join the community group and come along to an event."
 links:
   - label: "Website"

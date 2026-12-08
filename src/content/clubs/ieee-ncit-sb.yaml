@@ -1,9 +1,20 @@
 name: "IEEE NCIT Student Branch"
+fullName: "IEEE Nepal College of Information Technology Student Branch"
 category: "Technical"
 order: 10
-description: "The NCIT branch of IEEE, the world's largest technical organization. It connects students with global IEEE resources, workshops and a professional network."
-activities: "Technical workshops, global IEEE resources, leadership roles and international conferences."
-howToJoin: "Sign up on the membership page of the branch website."
+summary: "The NCIT branch of IEEE, the world's largest technical organization. Workshops, leadership roles and a global professional network."
+description: |
+  The IEEE NCIT Student Branch is the college's chapter of IEEE, the world's largest technical professional organization. It is run by students and gives NCIT students a direct line to IEEE's global community of engineers, researchers and professionals.
+
+  Members can take part in technical workshops and talks, take on leadership roles in the branch, and reach international conferences and professional networks that are hard to find from inside a single college.
+
+  The branch also hosts IEEE Computer Society activity at NCIT. See the IEEE NCIT Computer Society page for that.
+activities:
+  - "Technical workshops and talks"
+  - "Leadership roles inside the branch"
+  - "Access to IEEE's global resources and conferences"
+  - "Professional networking with IEEE members"
+howToJoin: "Sign up on the membership page of the branch website. You become an IEEE student member, so there is an annual IEEE membership fee to check on that page."
 join: "https://studentbranches.ieee.org/np-ncit/membership/"
 links:
   - label: "Website"

@@ -3,6 +3,7 @@ import { getEntry, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import { getPublishedNews } from "../../lib/content";
 import { formatDate } from "../../lib/format";
+import { breadcrumbSchema, newsSchema } from "../../lib/seo";
 
 // Build one page for every published post.
 export async function getStaticPaths() {
@@ -18,7 +19,19 @@ const { Content } = await render(post);
 const club = post.data.club ? await getEntry(post.data.club) : undefined;
 ---
 
-<Layout title={post.data.title} description={post.data.summary}>
+<Layout
+  title={`${post.data.title} | NCIT Clubs`}
+  description={post.data.summary}
+  type="article"
+  structuredData={[
+    newsSchema(Astro.site!, post),
+    breadcrumbSchema(Astro.site!, [
+      { name: "NCIT Clubs", path: "/" },
+      { name: "News", path: "/news/" },
+      { name: post.data.title, path: `/news/${post.id}/` },
+    ]),
+  ]}
+>
   <article class="page-block post">
     <p class="post-back"><a href="/news/">All news</a></p>
     <h1 class="page-title">{post.data.title}</h1>

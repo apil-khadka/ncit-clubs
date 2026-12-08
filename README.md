@@ -1,16 +1,20 @@
 # NCIT Clubs
 
-NCIT Clubs is a small website that lists every student club at Nepal College of Information Technology, what each club does and how to join it. It also has a news section where clubs can post announcements. Most NCITians follow NCIT Society on Facebook, so the site sends people there for day to day updates and keeps the detail here.
+NCIT Clubs is a small website that lists every student club at Nepal College of Information Technology, what each club does and how to join it. Each club has a card on the home page and its own page with a full explanation. The home page also links to where the college is active online, such as the NCIT Society Facebook page. A small news section for club announcements is reachable from the footer.
 
 The site is built with Astro and is completely static, which makes it fast, cheap to host and easy to move. All of the content lives in plain text files, so you can improve it without writing any code.
 
 ## Changing the content
 
-Every club is one YAML file in `src/content/clubs`, and every news post is one Markdown file in `src/content/news`. The file name becomes the address, so `src/content/clubs/citc.yaml` is the club at `/#citc`. Settings that apply to the whole site, such as the NCIT Society Facebook link, are in `src/content/site/site.yaml`.
+Every club is one YAML file in `src/content/clubs`, and every news post is one Markdown file in `src/content/news`. The file name becomes the address, so `src/content/clubs/citc.yaml` is the club page at `/clubs/citc/`. Settings that apply to the whole site, such as the NCIT Society Facebook link in the "NCIT online" list, are in `src/content/site/site.yaml`.
 
-If you only want to fix a typo or add a link, open the club's page on the live site and use the "Suggest an edit to this club" link under its details. GitHub opens the right file in its editor and walks you through sending the change for review. The full steps for adding a club or a news post are in [CONTRIBUTING.md](CONTRIBUTING.md).
+If you only want to fix a typo or add a link, open the club's page on the live site and use the "Suggest an edit to this page" link on its club page. GitHub opens the right file in its editor and walks you through sending the change for review. The full steps for adding a club or a news post are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The content is checked every time the site builds. If a club has a wrong category, a link that is not a real address or a news post with no summary, the build stops and says which file and which field to fix, so mistakes cannot reach the live site.
+
+## Search engines
+
+The site is built to be found on Google. Each club page has its own title and description (taken from the club's `summary`), a canonical address, social sharing tags and structured data (JSON-LD). `sitemap.xml` and `robots.txt` are generated at build time. A club whose `description` is still empty stays out of the sitemap and carries a `noindex` tag, so unfinished pages never appear in search results. The wording helpers are in `src/lib/seo.ts`, and the security and caching headers are in `vercel.json`. Once the site is live, add it in Google Search Console and submit `/sitemap.xml`.
 
 ## Running it on your computer
 

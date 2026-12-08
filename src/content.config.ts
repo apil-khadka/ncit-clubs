@@ -9,16 +9,27 @@ import { z } from "astro/zod";
 const clubCategories = ["Technical", "Open source", "Alumni", "Social", "Other"] as const;
 
 // One YAML file per club in src/content/clubs.
-// The file name (without .yaml) becomes the club id and the page anchor, for example /#citc.
+// The file name (without .yaml) becomes the club id and its page address, for example /clubs/citc/.
 const clubs = defineCollection({
   loader: glob({ pattern: "*.yaml", base: "./src/content/clubs" }),
   schema: z.object({
+    // The short name shown on cards and in the page title, for example "CITC".
     name: z.string().min(1),
+    // The long name, if the short one is an acronym. Shown on the club page.
+    fullName: z.string().optional(),
     category: z.enum(clubCategories).optional(),
     // Lower numbers appear first. Clubs with the same number are sorted by name.
     order: z.number().default(100),
+    // One or two sentences. Shown on the card and used as the search engine description.
+    // Keep it under 160 characters so Google does not cut it off.
+    summary: z.string().max(160, "Keep the summary under 160 characters").default(""),
+    // The full explanation shown on the club page. Separate paragraphs with a blank line.
+    // A club with an empty description is hidden from search engines until it has one.
     description: z.string().default(""),
-    activities: z.string().default(""),
+    // A short list of things the club does or runs.
+    activities: z.array(z.string().min(1)).default([]),
+    // The year the club started, if known.
+    founded: z.number().int().min(1990).max(2100).optional(),
     howToJoin: z.string().default(""),
     // The main sign up link. It becomes the dark "Join this club" button.
     join: z.url().optional(),
@@ -53,9 +64,19 @@ const news = defineCollection({
 const site = defineCollection({
   loader: glob({ pattern: "site.yaml", base: "./src/content/site" }),
   schema: z.object({
-    facebookName: z.string().min(1),
-    // Leave as "" until the page link is known. The Facebook buttons show as unavailable.
-    facebookUrl: z.union([z.url(), z.literal("")]).default(""),
+    // Where the college is active online. Shown as cards in the "NCIT online" section and in the footer.
+    social: z
+      .array(
+        z.object({
+          name: z.string().min(1),
+          // For example Facebook, Website or GitHub. Used for the card label and structured data.
+          platform: z.string().min(1),
+          description: z.string().min(1),
+          // Leave as "" until the link is known. The card then shows "Link coming soon".
+          url: z.union([z.url(), z.literal("")]).default(""),
+        }),
+      )
+      .default([]),
     repoUrl: z.url(),
   }),
 });

@@ -1,5 +1,13 @@
-# TODO: check this description, then add how to join and the club links.
+# TODO: ask the alumni group for its real name, activities and how graduates sign up.
 name: "NCIT Alumni Network"
 category: "Alumni"
 order: 80
-description: "Keeps NCIT graduates connected with each other and with current students."
+summary: "Keeps NCIT graduates connected with each other and with current students, for advice, referrals and real stories."
+description: |
+  The NCIT Alumni Network connects people who have graduated from NCIT with each other and with students still on campus. NCIT has thousands of graduates now working in Nepal and abroad, and the network is a way to keep that group in touch.
+
+  For current students it is a route to advice, referrals and real stories from people a few years ahead of them. Alumni have also joined events such as meetups held alongside Software Freedom Day.
+
+  This page gives the general picture. The network has not yet sent us its own details.
+activities: []
+howToJoin: "We do not have a sign up link yet. Suggest an edit if you know how alumni join."

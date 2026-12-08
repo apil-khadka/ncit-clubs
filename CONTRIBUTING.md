@@ -6,7 +6,7 @@ Thank you for helping. This guide is written so that someone who has never used 
 
 If you are not comfortable with Git, open an issue with one of the forms in the Issues tab. There is a form for adding or updating a club and one for suggesting a news post. Fill it in, and a maintainer will turn it into a change for you.
 
-If you can edit a file on GitHub, you can do it yourself without installing anything. Open the file you want to change, press the pencil icon, make your edit, and choose to create a pull request when GitHub offers it. The "Suggest an edit to this club" link on every club on the live site takes you straight to the right file.
+If you can edit a file on GitHub, you can do it yourself without installing anything. Open the file you want to change, press the pencil icon, make your edit, and choose to create a pull request when GitHub offers it. The "Suggest an edit to this page" link on every club page on the live site takes you straight to the right file.
 
 ## Adding a club
 
@@ -14,10 +14,19 @@ Create a new file in `src/content/clubs` named after the club in lowercase with 
 
 ```yaml
 name: "Robotics Club"
+fullName: "NCIT Robotics Club"
 category: "Technical"
 order: 90
-description: "Builds robots and enters inter college competitions."
-activities: "Weekly build sessions, an annual robotics expo and beginner workshops."
+founded: 2019
+summary: "Builds robots and enters inter college competitions."
+description: |
+  The Robotics Club builds robots and enters inter college competitions.
+
+  Anyone can join, and no experience is needed. Beginners start with the weekly workshops.
+activities:
+  - "Weekly build sessions"
+  - "An annual robotics expo"
+  - "Beginner workshops"
 howToJoin: "Fill in the sign up form and come to the next Friday session."
 join: "https://example.com/robotics-signup"
 links:
@@ -25,7 +34,7 @@ links:
     url: "https://www.facebook.com/example"
 ```
 
-Only `name` is required. Everything else can be left out and the site shows "coming soon" for it, which is better than guessing. The category must be one of Technical, Open source, Alumni, Social or Other. The `order` number decides where the club appears, with smaller numbers first. The `join` link becomes the dark "Join this club" button and the entries under `links` become the outline buttons. Keep the quotation marks around text, because they stop characters such as colons from breaking the file.
+Only `name` is required. Everything else can be left out and the site shows "coming soon" for it, which is better than guessing. The `summary` is one or two sentences, under 160 characters, shown on the club's card and used as the description in search results. The `description` is the full explanation on the club's own page, with a blank line between paragraphs. Until a club has a `description`, its page is hidden from search engines. `activities` is a list, and `fullName` and `founded` are optional. The category must be one of Technical, Open source, Alumni, Social or Other. The `order` number decides where the club appears, with smaller numbers first. The `join` link becomes the dark "Join this club" button and the entries under `links` become the outline buttons. Keep the quotation marks around text, because they stop characters such as colons from breaking the file. Only write facts you can check, such as events that really happened.
 
 To update or remove a club, edit or delete its file. Please only describe a club accurately. If you are not part of the club, check with its team before changing how it describes itself.
 

@@ -1,5 +1,11 @@
-# TODO: check this description, then add how to join and the club links.
+# TODO: this is a general description. Ask the society for what it really does, its events and a sign up link.
 name: "Software Society"
 category: "Technical"
 order: 40
-description: "A student community for people who build software."
+summary: "A student community at NCIT for people who like building software. Find other developers and learn from each other."
+description: |
+  The Software Society is a student community at NCIT for people who like building software. It is a place to find others who write code, share what you are working on and learn from each other.
+
+  This page gives the general picture. The society has not yet sent us its own list of events and activities, so we are not listing any rather than guessing.
+activities: []
+howToJoin: "We do not have a sign up link yet. Ask a current member, or suggest an edit if you know how to join."

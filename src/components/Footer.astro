@@ -1,0 +1,86 @@
+---
+// The footer is the only place that links to News, since news is not a focus of the site yet.
+
+import { getClubs, getSite, hasContent } from "../lib/content";
+
+const site = await getSite();
+const clubs = (await getClubs()).filter(hasContent);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-about">
+      <p class="footer-brand">NCIT Clubs</p>
+      <p>
+        A student-run directory of the clubs at Nepal College of Information Technology (NCIT), Balkumari, Lalitpur.
+      </p>
+      <p class="footer-note">
+        This is not the official NCIT website. For admissions and notices, visit{" "}
+        <a href="https://ncit.edu.np" target="_blank" rel="noopener noreferrer">ncit.edu.np</a>.
+      </p>
+    </div>
+
+    <nav class="footer-col" aria-label="Clubs">
+      <h2 class="footer-heading">Clubs</h2>
+      <ul>
+        {
+          clubs.map(function (club) {
+            return (
+              <li>
+                <a href={`/clubs/${club.id}/`}>{club.data.name}</a>
+              </li>
+            );
+          })
+        }
+        <li><a href="/#clubs">All clubs</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="NCIT online">
+      <h2 class="footer-heading">NCIT online</h2>
+      <ul>
+        {
+          site.social.map(function (item) {
+            return (
+              <li>
+                {item.url !== "" ? (
+                  <a href={item.url} target="_blank" rel="noopener noreferrer">
+                    {item.name}{item.platform !== "Website" && <span class="footer-muted"> ({item.platform})</span>}
+                  </a>
+                ) : (
+                  <span class="footer-muted">{item.name}: link coming soon</span>
+                )}
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Contribute">
+      <h2 class="footer-heading">Help and updates</h2>
+      <ul>
+        <li><a href="/news/">News from the clubs</a></li>
+        <li>
+          <a href={`${site.repoUrl}/issues/new?template=add-or-update-a-club.yml`} target="_blank" rel="noopener noreferrer">
+            Add or fix a club
+          </a>
+        </li>
+        <li>
+          <a href={`${site.repoUrl}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer">
+            How to contribute
+          </a>
+        </li>
+        <li>
+          <a href={site.repoUrl} target="_blank" rel="noopener noreferrer">Source code on GitHub</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© {year} NCIT Clubs contributors</p>
+    <p>Open source under the MIT license</p>
+  </div>
+</footer>

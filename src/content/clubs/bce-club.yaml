@@ -1,3 +1,6 @@
-# TODO: confirm what BCE stands for here, then write the real name and a description.
+# TODO: confirm what BCE stands for here, then write the real full name, summary and description.
+# While description is empty this club page stays hidden from search engines.
 name: "BCE Club"
 order: 50
+summary: ""
+description: ""
