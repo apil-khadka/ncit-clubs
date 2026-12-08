@@ -1,8 +1,8 @@
-# TODO: check the club's Facebook page link before it goes live.
 name: "CITC"
 fullName: "Computer Engineering Innovation and Tech Club"
 category: "Technical"
 order: 30
+logo: "/logos/CITC.png"
 summary: "The official tech club of NCIT's Computer Engineering Department. Expos, workshops, CTF and hands-on projects."
 description: |
   CITC, the Computer Engineering Innovation and Tech Club, is the official tech club of the Computer Engineering Department at NCIT. It is built around learning, innovation and working together on real projects.
@@ -18,4 +18,8 @@ activities:
 howToJoin: "Watch for open invitations and event registrations on the club website."
 links:
   - label: "Website"
-    url: "https://citc.ncit.edu.np"
+    url: "https://citc.ncit.edu.np/"
+  - label: "Facebook"
+    url: "https://www.facebook.com/citc.ncit"
+  - label: "Instagram"
+    url: "https://www.instagram.com/citc.ncit/"

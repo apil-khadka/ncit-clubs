@@ -1,0 +1,13 @@
+name: "SEAN"
+fullName: "Software Department Club"
+category: "Technical"
+order: 40
+logo: "/logos/SEAN.png"
+summary: "The Software Engineering Department club at NCIT for people who like building software."
+description: ""
+links:
+  - label: "Facebook"
+    url: "https://www.facebook.com/seanncit"
+  - label: "Instagram"
+    url: "https://www.instagram.com/seanncit/"
+

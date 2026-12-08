@@ -49,24 +49,6 @@ const sameAs = site.social.map((item) => item.url).filter((url) => url !== "");
     <p class="empty-state" id="no-results" hidden>No club matches that. Try a different word or clear the filter.</p>
   </section>
 
-  <section class="page-block" aria-labelledby="join-heading">
-    <h2 class="section-title" id="join-heading">How to join a club at NCIT</h2>
-    <ol class="steps">
-      <li>
-        <h3>Pick a club</h3>
-        <p>Open a card above and read what the club does. Clubs welcome students from every year and department.</p>
-      </li>
-      <li>
-        <h3>Use its sign up link</h3>
-        <p>Each club page says how to join and links to the club's own website or page.</p>
-      </li>
-      <li>
-        <h3>Come to an event</h3>
-        <p>Most clubs run workshops, talks and competitions. The easiest way in is to show up at one.</p>
-      </li>
-    </ol>
-  </section>
-
   {
     site.social.length > 0 && (
       <section class="page-block" aria-labelledby="online-heading">

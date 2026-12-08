@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import ClubCard from "../../components/ClubCard.astro";
+import SocialIcon from "../../components/SocialIcon.astro";
 import { getClubs, getSite, hasContent, paragraphs } from "../../lib/content";
 import { breadcrumbSchema, clubDescription, clubSchema, clubTitle } from "../../lib/seo";
 
@@ -42,6 +43,13 @@ const structuredData = [
     </nav>
 
     <header class="club-head">
+      {
+        d.logo && (
+          <div class="club-logo-wrap">
+            <img class="club-logo" src={d.logo} alt={`${d.name} logo`} decoding="async" />
+          </div>
+        )
+      }
       <p class="card-tag">
         <span>{d.category ?? "Club"}</span>
         {d.founded && <span class="card-year">Since {d.founded}</span>}
@@ -90,11 +98,21 @@ const structuredData = [
         (d.join || d.links.length > 0) && (
           <aside class="club-actions" aria-label="Links">
             {d.join && <a class="button button-solid" href={d.join} target="_blank" rel="noopener noreferrer">Join this club</a>}
-            {d.links.map((link) => (
-              <a class="button button-outline" href={link.url} target="_blank" rel="noopener noreferrer">
-                {link.label} <span aria-hidden="true">↗</span>
-              </a>
-            ))}
+            {d.links.map((link) => {
+              const isMail = link.url.startsWith("mailto:");
+              return (
+                <a
+                  class="button button-outline"
+                  href={link.url}
+                  target={isMail ? undefined : "_blank"}
+                  rel={isMail ? undefined : "noopener noreferrer"}
+                >
+                  <SocialIcon url={link.url} label={link.label} size={18} />
+                  <span>{link.label}</span>
+                  {!isMail && <span aria-hidden="true">↗</span>}
+                </a>
+              );
+            })}
           </aside>
         )
       }
