@@ -4,6 +4,7 @@
 
 import "@fontsource-variable/plus-jakarta-sans/wght.css";
 import "../styles/global.css";
+import Analytics from "@vercel/analytics/astro";
 import Footer from "../components/Footer.astro";
 import { SITE_NAME } from "../lib/seo";
 
@@ -61,6 +62,7 @@ const jsonLd = structuredData.map(function (item) {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     {jsonLd.map((json) => <script type="application/ld+json" set:html={json} />)}
+    <Analytics />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to the content</a>
