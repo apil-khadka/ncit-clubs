@@ -30,6 +30,8 @@ const clubs = defineCollection({
     activities: z.array(z.string().min(1)).default([]),
     // The year the club started, if known.
     founded: z.number().int().min(1990).max(2100).optional(),
+    // Path to the club logo in public/, for example "/logos/CITC.png".
+    logo: z.string().optional(),
     howToJoin: z.string().default(""),
     // The main sign up link. It becomes the dark "Join this club" button.
     join: z.url().optional(),
