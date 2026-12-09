@@ -8,9 +8,9 @@ export const SITE_NAME = "NCIT Clubs";
 export const COLLEGE_NAME = "Nepal College of Information Technology";
 export const COLLEGE_URL = "https://ncit.edu.np";
 
-export const HOME_TITLE = "NCIT Student Clubs: Nepal College of Information Technology";
+export const HOME_TITLE = "NCIT Clubs in Lalitpur | Student Clubs at NCIT";
 export const HOME_DESCRIPTION =
-  "Every student club at Nepal College of Information Technology (NCIT), Lalitpur: IEEE, CITC, NOSK and more. See what each club does and how to join.";
+  "Explore NCIT student clubs at Nepal College of Information Technology in Balkumari, Lalitpur, Nepal. Find IEEE, CITC, NOSK and more, and learn how to join.";
 
 // "CITC at NCIT: What It Does and How to Join". The name is not repeated when it already says NCIT.
 export function clubTitle(club: Club): string {
