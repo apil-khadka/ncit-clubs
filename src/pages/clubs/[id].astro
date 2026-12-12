@@ -35,9 +35,22 @@ const structuredData = [
 ];
 ---
 
-<Layout title={clubTitle(club)} description={clubDescription(club)} noindex={!complete} structuredData={structuredData}>
+<Layout
+  title={clubTitle(club)}
+  description={clubDescription(club)}
+  noindex={!complete}
+  structuredData={structuredData}
+  ogImageAlt={`${d.fullName ?? d.name} — a student club at NCIT, Lalitpur, Nepal`}
+>
   <article class="page-block club-page">
     <BackButton href="/#clubs" />
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">NCIT Clubs</a></li>
+        <li aria-current="page">{d.name}</li>
+      </ol>
+    </nav>
 
     <header class="club-head">
       <ClubLogo club={club} eager />
@@ -45,7 +58,7 @@ const structuredData = [
         <h1 class="page-title">{d.fullName ?? d.name}</h1>
         <p class="club-short">
           {d.fullName && d.fullName !== d.name && `${d.name}. `}
-          {d.category ?? "Club"}{d.founded && `, since ${d.founded}`}
+          {d.category ?? "Club"}{d.founded && `, since ${d.founded}`} at NCIT, Lalitpur, Nepal
         </p>
         {d.summary !== "" && <p class="hero-lede">{d.summary}</p>}
       </div>

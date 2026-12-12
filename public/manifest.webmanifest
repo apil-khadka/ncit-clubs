@@ -1,0 +1,23 @@
+{
+  "name": "NCIT Clubs — Student Clubs at NCIT",
+  "short_name": "NCIT Clubs",
+  "description": "Discover student clubs in Nepal at NCIT, the Nepal College of Information Technology in Lalitpur. Explore IEEE, CITC, NOSK and more, and how to join.",
+  "lang": "en-NP",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d1630",
+  "theme_color": "#12213f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

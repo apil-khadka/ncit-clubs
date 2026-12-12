@@ -1,12 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ClubCard from "../components/ClubCard.astro";
+import NewsCard from "../components/NewsCard.astro";
 import SocialCard from "../components/SocialCard.astro";
-import { getClubs, getSite } from "../lib/content";
-import { HOME_DESCRIPTION, HOME_TITLE, homeSchema } from "../lib/seo";
+import { getClubs, getPublishedNews, getSite } from "../lib/content";
+import { HOME_DESCRIPTION, HOME_FAQS, HOME_TITLE, homeSchema } from "../lib/seo";
 
 const clubs = await getClubs();
 const site = await getSite();
+const posts = (await getPublishedNews()).slice(0, 3);
 
 // The filter chips: only categories that at least one club uses, in the order they first appear.
 const categories = [...new Set(clubs.map((club) => club.data.category ?? "Other"))];
@@ -17,8 +19,33 @@ const sameAs = site.social.map((item) => item.url).filter((url) => url !== "");
 <Layout title={HOME_TITLE} description={HOME_DESCRIPTION} structuredData={homeSchema(Astro.site!, clubs, sameAs)}>
   <header class="hero page-block">
     <h1 class="hero-title">Student clubs at <span class="nowrap">NCIT</span></h1>
-    <p class="hero-lede">See what each club at Nepal College of Information Technology does and how to join.</p>
+    <p class="hero-lede">
+      Every student club at Nepal College of Information Technology (NCIT) in Balkumari, Lalitpur, Nepal — what each club does,
+      who it is for, and how to join it.
+    </p>
   </header>
+
+  <section class="page-block" aria-labelledby="about-heading">
+    <h2 class="section-title" id="about-heading">Student clubs at a college in Nepal</h2>
+    <div class="prose">
+      <p>
+        NCIT, the Nepal College of Information Technology, is a college in Balkumari, Lalitpur, Nepal. Its students run clubs of
+        their own next to their lectures and labs: the <a href="/clubs/ieee-ncit-sb/">IEEE NCIT Student Branch</a> and its <a
+          href="/clubs/ieee-ncit-computer-society/">Computer Society chapter</a
+        >, <a href="/clubs/citc/">CITC, the Computer Engineering Innovation and Tech Club</a>, <a href="/clubs/nosk/"
+          >NOSK, the Nepal Open Source Klub</a
+        >, department clubs for Civil, IT and Software Engineering, and more.
+      </p>
+      <p>
+        This is a student-run directory of all of them. Open any club to see what it does, what it has organised, and how to join,
+        then follow its Join button or social links to sign up. For admissions and official notices, visit the <a
+          href="https://ncit.edu.np"
+          target="_blank"
+          rel="noopener noreferrer">official NCIT website</a
+        >.
+      </p>
+    </div>
+  </section>
 
   {
     site.social.length > 0 && (
@@ -32,7 +59,7 @@ const sameAs = site.social.map((item) => item.url).filter((url) => url !== "");
   }
 
   <section class="page-block" id="clubs" aria-labelledby="clubs-heading">
-    <h2 class="section-title" id="clubs-heading">Clubs</h2>
+    <h2 class="section-title" id="clubs-heading">Browse all NCIT clubs</h2>
 
     <div class="filters" id="filters" hidden>
       <label class="visually-hidden" for="club-search">Search clubs</label>
@@ -55,8 +82,56 @@ const sameAs = site.social.map((item) => item.url).filter((url) => url !== "");
     <p class="empty-state" id="no-results" hidden>No club matches that. Try a different word or clear the filter.</p>
   </section>
 
+  <section class="page-block" aria-labelledby="join-heading">
+    <h2 class="section-title" id="join-heading">How to join a club at NCIT</h2>
+    <div class="prose">
+      <ol>
+        <li>
+          <strong>Find the club.</strong> Browse the list above by category, or search for a name or a topic like open source,
+          cybersecurity or cloud.
+        </li>
+        <li>
+          <strong>Open its page and follow its links.</strong> Every club page has a Join button or social links, plus notes on
+          who can join.
+        </li>
+        <li>
+          <strong>Turn up.</strong> Rules differ by club: NOSK is open to everyone interested in open source, CITC invites
+          students to show up for workshops, and IEEE asks you to become a student member first. Your first event is usually the
+          easiest way in.
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  {
+    posts.length > 0 && (
+      <section class="page-block" aria-labelledby="news-heading">
+        <h2 class="section-title" id="news-heading">News from the clubs</h2>
+        <ul class="news-list">
+          {posts.map((post) => <NewsCard post={post} />)}
+        </ul>
+        <p class="section-more"><a href="/news/">All news from the clubs</a></p>
+      </section>
+    )
+  }
+
+  <section class="page-block" aria-labelledby="faq-heading">
+    <h2 class="section-title" id="faq-heading">Questions about NCIT clubs</h2>
+    <div class="prose">
+      {
+        HOME_FAQS.map((faq) => (
+          <div class="faq-item">
+            <h3>{faq.question}</h3>
+            <p>{faq.answer}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
   <script>
     // Search and category filter. Without JavaScript the full list still shows.
+    // A ?q= address (for example from search engines) starts with that search filled in.
     const filters = document.getElementById("filters");
     const search = document.getElementById("club-search") as HTMLInputElement | null;
     const cards = Array.from(document.querySelectorAll<HTMLElement>("#club-grid .club-card"));
@@ -78,6 +153,13 @@ const sameAs = site.social.map((item) => item.url).filter((url) => url !== "");
     }
 
     filters?.removeAttribute("hidden");
+
+    const initialQuery = new URLSearchParams(window.location.search).get("q");
+    if (initialQuery && search) {
+      search.value = initialQuery;
+      apply();
+    }
+
     search?.addEventListener("input", apply);
     for (const chip of chips) {
       chip.addEventListener("click", () => {

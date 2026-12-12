@@ -3,14 +3,14 @@ import Layout from "../../layouts/Layout.astro";
 import BackButton from "../../components/BackButton.astro";
 import NewsCard from "../../components/NewsCard.astro";
 import { getPublishedNews } from "../../lib/content";
-import { breadcrumbSchema } from "../../lib/seo";
+import { breadcrumbSchema, NEWS_INDEX_DESCRIPTION, NEWS_INDEX_TITLE } from "../../lib/seo";
 
 const posts = await getPublishedNews();
 ---
 
 <Layout
-  title="News from NCIT Student Clubs | NCIT Clubs"
-  description="News and announcements from the student clubs at Nepal College of Information Technology (NCIT)."
+  title={NEWS_INDEX_TITLE}
+  description={NEWS_INDEX_DESCRIPTION}
   structuredData={[breadcrumbSchema(Astro.site!, [{ name: "NCIT Clubs", path: "/" }, { name: "News", path: "/news/" }])]}
 >
   <section class="page-block news-page">

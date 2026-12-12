@@ -4,10 +4,13 @@ category: "Technical"
 order: 75
 logo: "/logos/NTK.png"
 summary: "Nepal Tek Community at NCIT, connecting students around technology and community events."
-description: ""
+description: |
+  NTK, the Nepal Tek Community, is a technology community based at NCIT, a college in Balkumari, Lalitpur, Nepal. It connects students around technology and community events.
+
+  This page gives the general picture. The community has not yet sent us its own events or activities, so visit its website or Facebook page for announcements, and suggest an edit if you know more.
+howToJoin: "We do not have a sign up link yet. Visit the community website or Facebook page below for announcements, or suggest an edit if you know how to join."
 links:
   - label: "Website"
     url: "https://tekcommunity.ncit.edu.np/"
   - label: "Facebook"
     url: "https://www.facebook.com/ntkcommunity"
-

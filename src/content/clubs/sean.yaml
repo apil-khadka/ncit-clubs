@@ -5,11 +5,14 @@ order: 40
 logo: "/logos/SEAN.png"
 logoBackground: "#080d23"
 logoFit: "cover"
-summary: "The Software Engineering Department club at NCIT for people who like building software."
-description: ""
+summary: "SEAN (Software Engineering Arcane Network) is NCIT's Software Engineering Department club for people who like building software."
+description: |
+  SEAN, the Software Engineering Arcane Network, is the student club of the Software Engineering Department at NCIT, a college in Balkumari, Lalitpur, Nepal. It is for students who like building software.
+
+  This page gives the general picture. The club has not yet sent us its own events or activities, so follow its Facebook or Instagram page for announcements, and suggest an edit if you know more.
+howToJoin: "We do not have a sign up link yet. Follow the club's Facebook or Instagram page below for announcements, or suggest an edit if you know how to join."
 links:
   - label: "Facebook"
     url: "https://www.facebook.com/seanncit"
   - label: "Instagram"
     url: "https://www.instagram.com/seanncit/"
-

@@ -3,9 +3,12 @@ fullName: "IT Engineering Tech Sphere"
 category: "Technical"
 order: 35
 logo: "/logos/ITETS.png"
-summary: "The student club of NCIT's Information Technology Department."
-description: ""
+summary: "ITETS (IT Engineering Tech Sphere) is the student club of NCIT's Information Technology Department in Lalitpur, Nepal."
+description: |
+  ITETS, the IT Engineering Tech Sphere, is the student club of the Information Technology Department at NCIT, a college in Balkumari, Lalitpur, Nepal.
+
+  This page gives the general picture. The club has not yet sent us its own events or activities, so follow its Facebook page for announcements, and suggest an edit if you know more.
+howToJoin: "We do not have a sign up link yet. Follow the club's Facebook page below for announcements, or suggest an edit if you know how to join."
 links:
   - label: "Facebook"
     url: "https://www.facebook.com/itets.ncit"
-

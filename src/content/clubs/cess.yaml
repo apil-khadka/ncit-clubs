@@ -4,9 +4,12 @@ category: "Technical"
 order: 50
 logo: "/logos/CESS.png"
 logoBackground: "#00032e"
-summary: "The Civil Engineering Department club at NCIT."
-description: ""
+summary: "CESS (Civil Engineering Students' Society) is the Civil Engineering Department club at NCIT in Lalitpur, Nepal."
+description: |
+  CESS, the Civil Engineering Students' Society, is the student club of the Civil Engineering Department at NCIT, a college in Balkumari, Lalitpur, Nepal.
+
+  This page gives the general picture. The society has not yet sent us its own events or activities, so follow its Facebook page for announcements, and suggest an edit if you know more.
+howToJoin: "We do not have a sign up link yet. Follow the society's Facebook page below for announcements, or suggest an edit if you know how to join."
 links:
   - label: "Facebook"
     url: "https://www.facebook.com/profile.php?id=61584348300665"
-

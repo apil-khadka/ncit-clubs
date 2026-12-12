@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { club, eager = false } = Astro.props;
-const { name, logo, logoBackground, logoFit } = club.data;
+const { name, fullName, logo, logoBackground, logoFit } = club.data;
 
 const initials = name
   .split(" ")
@@ -29,7 +29,9 @@ const initials = name
         )}
         <img
           src={logo}
-          alt={`${name} logo`}
+          alt={`${fullName ?? name} logo`}
+          width="800"
+          height="450"
           loading={eager ? "eager" : "lazy"}
           fetchpriority={eager ? "high" : undefined}
           decoding="async"

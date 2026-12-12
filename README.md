@@ -14,7 +14,7 @@ The content is checked every time the site builds. If a club has a wrong categor
 
 ## Search engines
 
-The site is built to be found on Google. Each club page has its own title and description (taken from the club's `summary`), a canonical address, social sharing tags and structured data (JSON-LD). `sitemap.xml` and `robots.txt` are generated at build time. A club whose `description` is still empty stays out of the sitemap and carries a `noindex` tag, so unfinished pages never appear in search results. The wording helpers are in `src/lib/seo.ts`, and the security and caching headers are in `vercel.json`. Once the site is live, add it in Google Search Console and submit `/sitemap.xml`.
+The site is built to be found on Google. Each club page has its own title and description (taken from the club's `summary`), a canonical address, social sharing tags and structured data (JSON-LD): a WebSite and CollegeOrUniversity record, a club list, breadcrumbs, an Organization record per club, and a FAQPage on the home page whose answers are the same text visitors see (both come from `HOME_FAQS` in `src/lib/seo.ts`). `sitemap.xml` (including club logos as page images, for image search), `robots.txt` and an RSS feed of news (`/rss.xml`) are generated at build time. A club whose `description` is still empty stays out of the sitemap and carries a `noindex` tag, so unfinished pages never appear in search results. The wording helpers are in `src/lib/seo.ts`, and the security and caching headers are in `vercel.json`. The site already carries its Google verification file. After a content change, submit `/sitemap.xml` in Google Search Console and request indexing for the changed pages, so crawlers pick them up sooner.
 
 ## Running it on your computer
 
