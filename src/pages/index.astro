@@ -25,28 +25,6 @@ const sameAs = site.social.map((item) => item.url).filter((url) => url !== "");
     </p>
   </header>
 
-  <section class="page-block" aria-labelledby="about-heading">
-    <h2 class="section-title" id="about-heading">Student clubs at a college in Nepal</h2>
-    <div class="prose">
-      <p>
-        NCIT, the Nepal College of Information Technology, is a college in Balkumari, Lalitpur, Nepal. Its students run clubs of
-        their own next to their lectures and labs: the <a href="/clubs/ieee-ncit-sb/">IEEE NCIT Student Branch</a> and its <a
-          href="/clubs/ieee-ncit-computer-society/">Computer Society chapter</a
-        >, <a href="/clubs/citc/">CITC, the Computer Engineering Innovation and Tech Club</a>, <a href="/clubs/nosk/"
-          >NOSK, the Nepal Open Source Klub</a
-        >, department clubs for Civil, IT and Software Engineering, and more.
-      </p>
-      <p>
-        This is a student-run directory of all of them. Open any club to see what it does, what it has organised, and how to join,
-        then follow its Join button or social links to sign up. For admissions and official notices, visit the <a
-          href="https://ncit.edu.np"
-          target="_blank"
-          rel="noopener noreferrer">official NCIT website</a
-        >.
-      </p>
-    </div>
-  </section>
-
   {
     site.social.length > 0 && (
       <section class="page-block" aria-labelledby="online-heading">
@@ -82,27 +60,6 @@ const sameAs = site.social.map((item) => item.url).filter((url) => url !== "");
     <p class="empty-state" id="no-results" hidden>No club matches that. Try a different word or clear the filter.</p>
   </section>
 
-  <section class="page-block" aria-labelledby="join-heading">
-    <h2 class="section-title" id="join-heading">How to join a club at NCIT</h2>
-    <div class="prose">
-      <ol>
-        <li>
-          <strong>Find the club.</strong> Browse the list above by category, or search for a name or a topic like open source,
-          cybersecurity or cloud.
-        </li>
-        <li>
-          <strong>Open its page and follow its links.</strong> Every club page has a Join button or social links, plus notes on
-          who can join.
-        </li>
-        <li>
-          <strong>Turn up.</strong> Rules differ by club: NOSK is open to everyone interested in open source, CITC invites
-          students to show up for workshops, and IEEE asks you to become a student member first. Your first event is usually the
-          easiest way in.
-        </li>
-      </ol>
-    </div>
-  </section>
-
   {
     posts.length > 0 && (
       <section class="page-block" aria-labelledby="news-heading">
@@ -117,13 +74,36 @@ const sameAs = site.social.map((item) => item.url).filter((url) => url !== "");
 
   <section class="page-block" aria-labelledby="faq-heading">
     <h2 class="section-title" id="faq-heading">Questions about NCIT clubs</h2>
-    <div class="prose">
+    <div class="faq">
+      <details class="faq-item">
+        <summary>What is NCIT, and what clubs does it have?</summary>
+        <div class="faq-body prose">
+          <p>
+            NCIT, the Nepal College of Information Technology, is a college in Balkumari, Lalitpur, Nepal. Its students run clubs
+            of their own next to their lectures and labs: the <a href="/clubs/ieee-ncit-sb/">IEEE NCIT Student Branch</a> and its <a
+              href="/clubs/ieee-ncit-computer-society/">Computer Society chapter</a
+            >, <a href="/clubs/citc/">CITC, the Computer Engineering Innovation and Tech Club</a>, <a href="/clubs/nosk/"
+              >NOSK, the Nepal Open Source Klub</a
+            >, department clubs for Civil, IT and Software Engineering, and more.
+          </p>
+          <p>
+            This is a student-run directory of all of them. Open any club to see what it does, what it has organised, and how to
+            join. For admissions and official notices, visit the <a
+              href="https://ncit.edu.np"
+              target="_blank"
+              rel="noopener noreferrer">official NCIT website</a
+            >.
+          </p>
+        </div>
+      </details>
       {
         HOME_FAQS.map((faq) => (
-          <div class="faq-item">
-            <h3>{faq.question}</h3>
-            <p>{faq.answer}</p>
-          </div>
+          <details class="faq-item">
+            <summary>{faq.question}</summary>
+            <div class="faq-body prose">
+              <p>{faq.answer}</p>
+            </div>
+          </details>
         ))
       }
     </div>
