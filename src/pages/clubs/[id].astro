@@ -31,7 +31,7 @@ const structuredData = [
     { name: "NCIT Clubs", path: "/" },
     { name: d.name, path: `/clubs/${club.id}/` },
   ]),
-  ...(complete ? [clubSchema(Astro.site!, club)] : []),
+  ...(complete ? clubSchema(Astro.site!, club) : []),
 ];
 ---
 

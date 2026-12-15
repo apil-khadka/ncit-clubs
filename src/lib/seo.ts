@@ -101,12 +101,19 @@ const publisher = (site: URL): Json => ({
   "@id": abs(site, "/#organization"),
   name: SITE_NAME,
   url: abs(site, "/"),
-  logo: {
-    "@type": "ImageObject",
-    url: abs(site, "/og-image.png"),
-    width: 1200,
-    height: 630,
-  },
+  logo: siteLogo(site),
+  image: abs(site, "/og-image.png"),
+});
+
+// Google wants a square logo (at least 112px) for an organisation, not the wide social image.
+const siteLogo = (site: URL): Json => ({
+  "@type": "ImageObject",
+  "@id": abs(site, "/#logo"),
+  url: abs(site, "/icon-512.png"),
+  contentUrl: abs(site, "/icon-512.png"),
+  width: 512,
+  height: 512,
+  caption: SITE_NAME,
 });
 
 export function websiteSchema(site: URL): Json {
@@ -137,6 +144,11 @@ export function homeSchema(site: URL, clubs: Club[], sameAs: string[]): Json[] {
     websiteSchema(site),
     {
       "@context": "https://schema.org",
+      ...publisher(site),
+      description: "A student-run directory of the clubs at Nepal College of Information Technology (NCIT) in Lalitpur, Nepal.",
+    },
+    {
+      "@context": "https://schema.org",
       ...college(),
       sameAs,
     },
@@ -157,7 +169,9 @@ export function homeSchema(site: URL, clubs: Club[], sameAs: string[]): Json[] {
             "@type": "ListItem",
             position: index + 1,
             url: abs(site, `/clubs/${club.id}/`),
-            name: club.data.name,
+            name: club.data.fullName ?? club.data.name,
+            description: club.data.summary !== "" ? club.data.summary : undefined,
+            image: club.data.logo ? abs(site, club.data.logo) : undefined,
           };
         }),
       },
@@ -188,6 +202,7 @@ export function breadcrumbSchema(site: URL, trail: { name: string; path: string 
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": abs(site, trail[trail.length - 1].path) + "#breadcrumb",
     itemListElement: trail.map(function (step, index) {
       return {
         "@type": "ListItem",
@@ -199,34 +214,70 @@ export function breadcrumbSchema(site: URL, trail: { name: string; path: string 
   };
 }
 
-export function clubSchema(site: URL, club: Club): Json {
+export function clubSchema(site: URL, club: Club): Json[] {
   const d = club.data;
+  const pageUrl = abs(site, `/clubs/${club.id}/`);
   const sameAs = [d.join, ...d.links.map((link) => link.url)].filter(
-    (url): url is string => typeof url === "string",
+    (url): url is string => typeof url === "string" && !url.startsWith("mailto:"),
   );
-  const schema: Json = {
-    "@context": "https://schema.org",
+  const email = d.links.find((link) => link.url.startsWith("mailto:"))?.url.replace("mailto:", "");
+  const website = d.links.find((link) => link.label === "Website")?.url;
+
+  const org: Json = {
     "@type": "Organization",
-    "@id": abs(site, `/clubs/${club.id}/#club`),
+    "@id": `${pageUrl}#club`,
     name: d.fullName ?? d.name,
-    url: abs(site, `/clubs/${club.id}/`),
-    description: d.summary !== "" ? d.summary : undefined,
+    alternateName: d.fullName && d.fullName !== d.name ? d.name : undefined,
+    // The club's own website when it has one; this page is the directory entry.
+    url: website ?? pageUrl,
+    mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+    description: d.description !== "" ? paragraphsFirst(d.description) : d.summary || undefined,
     address: collegeAddress(),
+    location: { "@type": "Place", name: COLLEGE_NAME, address: collegeAddress() },
     parentOrganization: { "@id": `${COLLEGE_URL}/#college` },
+    memberOf: { "@id": `${COLLEGE_URL}/#college` },
+    areaServed: "Lalitpur, Nepal",
+    foundingDate: d.founded ? String(d.founded) : undefined,
+    email,
+    sameAs: sameAs.length > 0 ? sameAs : undefined,
   };
-  if (d.fullName && d.fullName !== d.name) {
-    schema.alternateName = d.name;
-  }
   if (d.logo) {
-    schema.image = abs(site, d.logo);
+    org.logo = {
+      "@type": "ImageObject",
+      url: abs(site, d.logo),
+      contentUrl: abs(site, d.logo),
+      caption: `${d.fullName ?? d.name} logo`,
+    };
+    org.image = abs(site, d.logo);
   }
-  if (d.founded) {
-    schema.foundingDate = String(d.founded);
+  if (d.join) {
+    org.potentialAction = {
+      "@type": "JoinAction",
+      name: `Join ${d.name}`,
+      target: d.join,
+    };
   }
-  if (sameAs.length > 0) {
-    schema.sameAs = sameAs;
-  }
-  return schema;
+
+  const page: Json = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: clubTitle(club),
+    description: clubDescription(club),
+    inLanguage: "en-NP",
+    isPartOf: { "@id": abs(site, "/#website") },
+    about: { "@id": `${pageUrl}#club` },
+    mainEntity: { "@id": `${pageUrl}#club` },
+    primaryImageOfPage: d.logo ? { "@type": "ImageObject", url: abs(site, d.logo) } : undefined,
+    breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+  };
+
+  return [page, { "@context": "https://schema.org", ...org }];
+}
+
+function paragraphsFirst(text: string): string {
+  return text.split(/\n\s*\n/)[0].replace(/\s+/g, " ").trim();
 }
 
 export function newsSchema(
